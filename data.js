@@ -65,7 +65,7 @@ const events = [
         category: 'silmarillion',
         era: "FA", year: 50, sortKey: 50,
         px: 2192, py: 824,
-        description: "The Blue Mountains housed the great Dwarven cities of Nogrod and Belegost in the First Age. The Dwarves of Nogrod crafted the Nauglam\u00edr and later sacked Doriath to reclaim it. After the ruin of Beleriand, many Dwarves migrated east to Khazad-d\u00fbm.",
+        description: "The Blue Mountains housed the great Dwarven cities of Nogrod and Belegost in the First Age. The Dwarves of Nogrod crafted the Nauglam\u00edr and later sacked Doriath to reclaim it. After the ruin of Beleriand, many Dwarves migrated east to Khazad-d\u00fbm. Elves of Lindon dwelt in their western foothills through the later Ages, and Thorin's exiled people mined there after Smaug drove them from Erebor.",
         characters: "Durin's Folk, the Firebeards, the Broadbeams"
     },
     {
@@ -582,7 +582,7 @@ const events = [
         category: 'hobbit',
         era: "TA", year: 2941, sortKey: 6972.06,
         px: 3811, py: 937,
-        description: "The company encounters three Stone-trolls\u2014Tom, Bert, and William\u2014who capture the Dwarves and plan to cook them. Gandalf tricks the trolls by mimicking their voices until dawn turns them to stone.",
+        description: "The company encounters three Stone-trolls\u2014Tom, Bert, and William\u2014who capture the Dwarves and plan to cook them. Gandalf tricks the trolls by mimicking their voices until dawn turns them to stone. The wooded hills lie between the Hoarwell and the Loudwater, east of Weathertop. In the trolls' cave Thorin finds Orcrist, Gandalf takes Glamdring, and Bilbo gains the knife he will name Sting; decades later Frodo's party passes the same stone trolls on the road to Rivendell.",
         characters: "Bilbo, Gandalf, Thorin, the Trolls"
     },
     {
@@ -609,7 +609,7 @@ const events = [
         category: 'hobbit',
         era: "TA", year: 2941, sortKey: 6972.071,
         px: 4094, py: 1049,
-        description: "Captured by goblins in the High Pass, the company fights free, but Bilbo is separated and lost in the deep tunnels. There he discovers a golden ring and meets Gollum, defeating him in a game of riddles to find the way out.",
+        description: "Captured by goblins in the High Pass, the company fights free, but Bilbo is separated and lost in the deep tunnels. There he discovers a golden ring and meets Gollum, defeating him in a game of riddles to find the way out. The Misty Mountains run from Mount Gundabad in the north to Methedras above Isengard, dividing Eriador from the Vale of Anduin. The riddle game in Gollum's cave is where the One Ring passes into Bilbo's hands.",
         characters: "Bilbo, Gollum, the Great Goblin"
     },
     {
@@ -618,7 +618,7 @@ const events = [
         category: 'hobbit',
         era: "TA", year: 2941, sortKey: 6972.072,
         px: 4319, py: 976,
-        description: "Pursued by Wargs and goblins, the company is trapped in trees and saved by the Great Eagles, who carry them to safety at the Carrock, a great rock in the river Anduin.",
+        description: "Pursued by Wargs and goblins, the company is trapped in trees and saved by the Great Eagles, who carry them to safety at the Carrock, a great rock in the river Anduin. Beorn cut the steps and the flat summit of the Carrock, and a ford beneath it crossed the upper Anduin. From here Gandalf leads the company on foot to Beorn's house.",
         characters: "Bilbo, Gandalf, Thorin, the Great Eagles"
     },
     {
@@ -627,7 +627,7 @@ const events = [
         category: 'hobbit',
         era: "TA", year: 2941, sortKey: 6972.073,
         px: 4444, py: 944,
-        description: "The company takes refuge with Beorn, a great skin-changer who can take the form of a bear. He confirms the goblins' pursuit and lends them ponies and provisions for the journey through Mirkwood.",
+        description: "The company takes refuge with Beorn, a great skin-changer who can take the form of a bear. He confirms the goblins' pursuit and lends them ponies and provisions for the journey through Mirkwood. His timbered hall stands among oak-woods between the Carrock and the eaves of Mirkwood, kept by the animals who serve him. Beorn warns them never to stray from the path in the forest, and later turns the Battle of Five Armies in bear-shape.",
         characters: "Bilbo, Gandalf, Thorin, Beorn"
     },
     {
@@ -636,7 +636,7 @@ const events = [
         category: 'hobbit',
         era: "TA", year: 2941, sortKey: 6972.08,
         px: 4637, py: 945,
-        description: "Without Gandalf, the company enters the dark forest of Mirkwood. They are ensnared by giant spiders. Bilbo uses the Ring and his Elven blade (which he names Sting) to free the Dwarves in his first true act of heroism.",
+        description: "Without Gandalf, the company enters the dark forest of Mirkwood. They are ensnared by giant spiders. Bilbo uses the Ring and his Elven blade (which he names Sting) to free the Dwarves in his first true act of heroism. Once called Greenwood the Great, the forest darkened when Sauron, as the Necromancer, took up his dwelling at Dol Guldur in its south. The company follows the Elf-path from the western eaves, and Bombur falls into an enchanted sleep after tumbling into a dark stream.",
         characters: "Bilbo, Thorin, the Dwarves"
     },
     {
@@ -654,7 +654,7 @@ const events = [
         category: 'hobbit',
         era: "TA", year: 2941, sortKey: 6972.09,
         px: 4815, py: 962,
-        description: "The Wood-elves of King Thranduil capture the Dwarves and imprison them. Bilbo, invisible with the Ring, sneaks through the halls for weeks before devising an escape plan using empty barrels floated down the Forest River.",
+        description: "The Wood-elves of King Thranduil capture the Dwarves and imprison them. Bilbo, invisible with the Ring, sneaks through the halls for weeks before devising an escape plan using empty barrels floated down the Forest River. Thranduil's stronghold is a great cave in the north-east of Mirkwood beside the Forest River, its gates shut by magic. Thorin refuses to reveal his errand, and the barrels carry the company down to the Long Lake.",
         characters: "Bilbo, Thorin, Thranduil"
     },
     {
@@ -663,7 +663,7 @@ const events = [
         category: 'hobbit',
         era: "TA", year: 2941, sortKey: 6972.10,
         px: 5105, py: 1125,
-        description: "The company arrives at the trade town of Esgaroth on the Long Lake. Thorin declares himself King under the Mountain, and the Men of the Lake welcome the Dwarves, hoping for the return of the old prosperity foretold in legend.",
+        description: "The company arrives at the trade town of Esgaroth on the Long Lake. Thorin declares himself King under the Mountain, and the Men of the Lake welcome the Dwarves, hoping for the return of the old prosperity foretold in legend. Built on wooden piles out in the Long Lake so it could not be reached by land, Esgaroth traded down the Forest River and the River Running. When Smaug burns the town, Bard brings him down with the Black Arrow and the dragon falls into the lake.",
         characters: "Bilbo, Thorin, Bard, the Master of Lake-town"
     },
     {
@@ -672,7 +672,7 @@ const events = [
         category: 'hobbit',
         era: "TA", year: 2941, sortKey: 6972.101,
         px: 5161, py: 941,
-        description: "Bilbo creeps down the secret passage and confronts Smaug the Golden in his vast treasure hoard. The hobbit's clever riddling conversation reveals the dragon's one weak spot\u2014a bare patch on his left breast.",
+        description: "Bilbo creeps down the secret passage and confronts Smaug the Golden in his vast treasure hoard. The hobbit's clever riddling conversation reveals the dragon's one weak spot\u2014a bare patch on his left breast. The Lonely Mountain stands alone in the north-east of Rhovanion, the source of the River Running. Smaug took Thr\u00f3r's kingdom there in TA 2770; the company enters by the hidden side-door revealed by the moon-letters on Thr\u00f3r's map.",
         characters: "Bilbo, Smaug, Thorin"
     },
     {
@@ -699,7 +699,7 @@ const events = [
         category: 'hobbit',
         era: "TA", year: 2941, sortKey: 6972.112,
         px: 5123, py: 983,
-        description: "After Bard slays Smaug, five armies converge on the Lonely Mountain: Men, Elves, Dwarves, Goblins, and Wargs. The Free Peoples unite against the goblin horde. Thorin is mortally wounded but reconciles with Bilbo before dying.",
+        description: "After Bard slays Smaug, five armies converge on the Lonely Mountain: Men, Elves, Dwarves, Goblins, and Wargs. The Free Peoples unite against the goblin horde. Thorin is mortally wounded but reconciles with Bilbo before dying. Dale stood in the valley below Erebor's Front Gate, a prosperous town of Men ruined when Smaug came. After the battle Bard rebuilds it and is crowned king, and D\u00e1in Ironfoot takes the throne under the Mountain.",
         characters: "Thorin, Bilbo, Bard, Thranduil, D\u00e1in, Beorn, the Great Eagles"
     },
 
@@ -764,7 +764,7 @@ const events = [
         category: 'fellowship',
         era: "TA", year: 3018, sortKey: 7049.0929,
         px: 3254, py: 1139,
-        description: "Frodo and the hobbits meet the mysterious ranger Strider (Aragorn) at the Prancing Pony inn. Frodo accidentally puts on the Ring, drawing the attention of the Nazg\u00fbl.",
+        description: "Frodo and the hobbits meet the mysterious ranger Strider (Aragorn) at the Prancing Pony inn. Frodo accidentally puts on the Ring, drawing the attention of the Nazg\u00fbl. Bree is the chief village of the Bree-land, where Men and Hobbits live side by side near the meeting of the Great East Road and the old North Road. The innkeeper, Barliman Butterbur, holds a letter from Gandalf he forgot to send.",
         characters: "Frodo, Sam, Merry, Pippin, Aragorn"
     },
     {
@@ -782,7 +782,7 @@ const events = [
         category: 'fellowship',
         era: "TA", year: 3018, sortKey: 7049.1006,
         px: 3484, py: 1097,
-        description: "The Witch-king of Angmar stabs Frodo with a Morgul blade atop the ancient watchtower of Amon S\u00fbl. The wound nearly claims Frodo's life, leaving a lasting mark.",
+        description: "The Witch-king of Angmar stabs Frodo with a Morgul blade atop the ancient watchtower of Amon S\u00fbl. The wound nearly claims Frodo's life, leaving a lasting mark. Weathertop is the southern end of the Weather Hills, with the East Road passing beneath. Amon S\u00fbl held the chief palant\u00edr of the North until the tower was burned in TA 1409, and Gandalf fought the Nazg\u00fbl there days before the hobbits arrived.",
         characters: "Frodo, Aragorn, the Nazg\u00fbl"
     },
     {
@@ -827,7 +827,7 @@ const events = [
         category: 'fellowship',
         era: "TA", year: 3019, sortKey: 7050.0115,
         px: 3981, py: 1515,
-        description: "The Fellowship passes through the abandoned Dwarven kingdom. After discovering the fate of Balin's colony, they are attacked by Orcs and a cave troll. Gandalf confronts the Balrog on the Bridge and falls into shadow.",
+        description: "The Fellowship passes through the abandoned Dwarven kingdom. After discovering the fate of Balin's colony, they are attacked by Orcs and a cave troll. Gandalf confronts the Balrog on the Bridge and falls into shadow. Khazad-d\u00fbm was delved beneath the Misty Mountains by Durin's folk and abandoned after the Dwarves, mining for mithril, woke the Balrog in TA 1980. The Fellowship enters through the Doors of Durin by speaking the Elvish word for friend.",
         characters: "Gandalf, the Balrog, the Fellowship"
     },
     {
@@ -845,7 +845,7 @@ const events = [
         category: 'fellowship',
         era: "TA", year: 3019, sortKey: 7050.0117,
         px: 4214, py: 1609,
-        description: "The grieving Fellowship takes refuge in the Elven realm of Lady Galadriel. She shows Frodo the Mirror of Galadriel and resists the temptation of the Ring. The company receives Elven gifts and boats.",
+        description: "The grieving Fellowship takes refuge in the Elven realm of Lady Galadriel. She shows Frodo the Mirror of Galadriel and resists the temptation of the Ring. The company receives Elven gifts and boats. L\u00f3rien lies where the Silverlode flows into the Anduin, east of the Misty Mountains, with its city Caras Galadhon built among the mallorn-trees. The gifts include lembas, grey Elven cloaks, and the Phial of Galadriel.",
         characters: "Galadriel, Celeborn, the Fellowship"
     },
     {
@@ -863,7 +863,7 @@ const events = [
         category: 'fellowship',
         era: "TA", year: 3019, sortKey: 7050.0226,
         px: 4480, py: 2174,
-        description: "Boromir succumbs to the Ring's temptation and tries to take it from Frodo. Orcs attack; Boromir redeems himself defending Merry and Pippin but is slain. Frodo and Sam depart alone for Mordor.",
+        description: "Boromir succumbs to the Ring's temptation and tries to take it from Frodo. Orcs attack; Boromir redeems himself defending Merry and Pippin but is slain. Frodo and Sam depart alone for Mordor. Amon Hen, the Hill of Sight, stands on the west bank of the Anduin above the falls of Rauros. From its high seat Frodo, wearing the Ring, sees war rising across Middle-earth and feels the Eye searching for him.",
         characters: "Boromir, Frodo, Aragorn, Merry, Pippin"
     },
     {
@@ -919,7 +919,7 @@ const events = [
         category: 'towers',
         era: "TA", year: 3019, sortKey: 7050.0301,
         px: 4623, py: 2147,
-        description: "Frodo and Sam become lost in the rocky maze of Emyn Muil. They capture Gollum, who has been stalking them, and Frodo makes him swear on the Precious to serve as their guide to Mordor.",
+        description: "Frodo and Sam become lost in the rocky maze of Emyn Muil. They capture Gollum, who has been stalking them, and Frodo makes him swear on the Precious to serve as their guide to Mordor. The Emyn Muil is a wilderness of sharp ridges and gullies on both sides of the Anduin above the falls of Rauros. The hobbits climb down its eastern cliffs on Sam's Elven rope from L\u00f3rien, which comes loose of its own accord when he tugs it.",
         characters: "Frodo, Sam, Gollum"
     },
     {
@@ -928,7 +928,7 @@ const events = [
         category: 'towers',
         era: "TA", year: 3019, sortKey: 7050.0302,
         px: 3969, py: 2344,
-        description: "Gandalf frees King Th\u00e9oden from the influence of Saruman, channeled through Gr\u00edma Wormtongue. The people of Rohan prepare for war against Isengard's forces.",
+        description: "Gandalf frees King Th\u00e9oden from the influence of Saruman, channeled through Gr\u00edma Wormtongue. The people of Rohan prepare for war against Isengard's forces. Edoras, the royal town of Rohan, stands on a green hill at the mouth of Harrowdale beneath the White Mountains, with Meduseld at its summit, its thatch shining like gold. From here Th\u00e9oden rides first to Helm's Deep and later to the aid of Gondor.",
         characters: "Gandalf, Th\u00e9oden, \u00c9owyn, \u00c9omer, Gr\u00edma"
     },
     {
@@ -937,7 +937,7 @@ const events = [
         category: 'towers',
         era: "TA", year: 3019, sortKey: 7050.0303,
         px: 3760, py: 2277,
-        description: "The Rohirrim make a desperate stand against Saruman's army of 10,000 Uruk-hai at the fortress of Helm's Deep. Victory comes at dawn with the charge of Gandalf and the Rohirrim, and the arrival of the Huorns.",
+        description: "The Rohirrim make a desperate stand against Saruman's army of 10,000 Uruk-hai at the fortress of Helm's Deep. Victory comes at dawn with the charge of Gandalf and the Rohirrim, and the arrival of the Huorns. The Deep is a gorge in the northern White Mountains, closed by the Deeping Wall and the Hornburg; the Glittering Caves behind it later become Gimli's home. Through the night Legolas and Gimli keep a running count of the Orcs each has slain.",
         characters: "Th\u00e9oden, Aragorn, Legolas, Gimli, Gandalf, Erkenbrand"
     },
     {
@@ -946,7 +946,7 @@ const events = [
         category: 'towers',
         era: "TA", year: 3019, sortKey: 7050.0304,
         px: 4894, py: 2150,
-        description: "Gollum leads the hobbits through the treacherous Dead Marshes, where ghostly lights and the faces of the ancient dead lie beneath the water. A Nazg\u00fbl on a fell beast passes overhead.",
+        description: "Gollum leads the hobbits through the treacherous Dead Marshes, where ghostly lights and the faces of the ancient dead lie beneath the water. A Nazg\u00fbl on a fell beast passes overhead. The marshes have spread over Dagorlad, the battle plain where the Last Alliance of Elves and Men defeated Sauron's army at the end of the Second Age. Gollum warns Frodo not to follow the candle-lights.",
         characters: "Frodo, Sam, Gollum"
     },
     {
@@ -973,7 +973,7 @@ const events = [
         category: 'towers',
         era: "TA", year: 3019, sortKey: 7050.0304,
         px: 3775, py: 2039,
-        description: "Roused to fury by Saruman's destruction of the forest, the Ents march on Isengard and break the dam, flooding the fortress and trapping Saruman in the tower of Orthanc.",
+        description: "Roused to fury by Saruman's destruction of the forest, the Ents march on Isengard and break the dam, flooding the fortress and trapping Saruman in the tower of Orthanc. Isengard is a ring-wall around the black tower of Orthanc at the southern end of the Misty Mountains, built by Gondor and later given to Saruman. Treebeard sets the Ents to guard Orthanc, and Gandalf breaks Saruman's staff there.",
         characters: "Treebeard, Merry, Pippin, Saruman"
     },
     {
@@ -1029,7 +1029,7 @@ const events = [
         category: 'king',
         era: "TA", year: 3019, sortKey: 7050.0310,
         px: 5033, py: 2660,
-        description: "The hobbits pass the Dead City of Minas Morgul, once Minas Ithil, now home to the Witch-king and his Nazg\u00fbl. As they climb the stairs beside it, the army of Morgul issues forth, led by the Witch-king, marching to war against Gondor.",
+        description: "The hobbits pass the Dead City of Minas Morgul, once Minas Ithil, now home to the Witch-king and his Nazg\u00fbl. As they climb the stairs beside it, the army of Morgul issues forth, led by the Witch-king, marching to war against Gondor. Built by Gondor in the Second Age as the Tower of the Rising Moon, it fell to the Nazg\u00fbl in TA 2002. Its pale walls glow in the Morgul Vale, and the road past it leads to the Stairs of Cirith Ungol.",
         characters: "Frodo, Sam, Gollum, the Witch-king"
     },
     {
@@ -1056,7 +1056,7 @@ const events = [
         category: 'king',
         era: "TA", year: 3019, sortKey: 7050.0312,
         px: 5055, py: 2610,
-        description: "Gollum's treachery is revealed as he leads the hobbits into the lair of the giant spider Shelob. Frodo is stung and paralyzed. Sam drives Shelob away with the Phial of Galadriel and Sting, then rescues Frodo from the tower of Cirith Ungol.",
+        description: "Gollum's treachery is revealed as he leads the hobbits into the lair of the giant spider Shelob. Frodo is stung and paralyzed. Sam drives Shelob away with the Phial of Galadriel and Sting, then rescues Frodo from the tower of Cirith Ungol. Cirith Ungol, the Pass of the Spider, is a high way over the Ephel D\u00faath into Mordor, watched by a tower Gondor built. While the tower's Orcs fight over Frodo's mithril-shirt, Sam briefly bears the Ring.",
         characters: "Frodo, Sam, Gollum, Shelob"
     },
     {
@@ -1128,7 +1128,7 @@ const events = [
         category: 'king',
         era: "TA", year: 3019, sortKey: 7050.0315,
         px: 4784, py: 2638,
-        description: "The greatest battle of the War of the Ring. Th\u00e9oden leads the Rohirrim charge and falls beneath his horse. \u00c9owyn and Merry slay the Witch-king. Aragorn arrives on captured Corsair ships with reinforcements from southern Gondor to turn the tide.",
+        description: "The greatest battle of the War of the Ring. Th\u00e9oden leads the Rohirrim charge and falls beneath his horse. \u00c9owyn and Merry slay the Witch-king. Aragorn arrives on captured Corsair ships with reinforcements from southern Gondor to turn the tide. The Pelennor is the walled townland around Minas Tirith, between the city and the Anduin. Its outer wall, the Rammas Echor, is breached by the Witch-king's host before the battle begins.",
         characters: "Th\u00e9oden, \u00c9owyn, Merry, Aragorn, the Witch-king"
     },
     {
