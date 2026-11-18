@@ -401,13 +401,13 @@ const BOOK_PAGES = [
         slug: 'silmarillion-map',
         journey: null,
         title: 'The Silmarillion Map — Elder Days on the Middle-earth Map',
-        description: 'The Silmarillion on a map of Middle-earth: 13 places from Cuiviénen to Dol Guldur, and why Beleriand lies drowned beyond the map’s western edge.',
+        description: 'The Silmarillion on a map of Middle-earth: 13 places from Cuiviénen to the Second Age forges of the Rings of Power, and why Beleriand lies drowned.',
         h1: 'The Silmarillion on the map of Middle-earth',
         standfirst: 'The widest spread of any book here — from the far eastern shore where the Elves first woke, to an island in the western sea that by the Third Age no longer existed.',
         prose: [
             'These are the places from <em>The Silmarillion</em> and the elder days that this map can show. You can <a href="/?book=silmarillion">open the map with only these places</a> marked, or find them among the rest in the <a href="/places/">full gazetteer</a>.',
             'One thing is worth saying plainly, because it explains why the list is short. This is a <strong>Third Age map</strong>. Beleriand — the stage for almost all of <em>The Silmarillion</em>, with Doriath, Gondolin, Nargothrond and the rest — lay west of the Blue Mountains, and was broken and drowned in the War of Wrath at the First Age’s end. It is not off to one side of this map; it is under the sea beyond its western edge. What survived are peaks: the map carries <a href="/?fly=1202,752&amp;event=Himling%20%E2%80%94%20Remnant%20of%20Beleriand">Himling</a>, once Himring where Maedhros held his fortress, and <a href="/?fly=747,874&amp;event=Tol%20Fuin%20%E2%80%94%20Remnant%20of%20Dorthonion">Tol Fuin</a>, all that is left above water of Dorthonion. Both are filed under Appendices rather than here.',
-            'What does fall inside the map spans the whole legendarium, edge to edge. <strong>Cuiviénen</strong>, where the Elves awoke, sits at x&nbsp;7091, at the far eastern limit of the parchment; the <strong>Meneltarma</strong> of Númenor sits at x&nbsp;237, out in the western sea. Between them: Durin waking at <strong>Khazad-dûm</strong>, the Dwarven cities of <strong>Ered Luin</strong>, the founding of <strong>Lindon</strong> and the <strong>Grey Havens</strong> after Beleriand’s ruin, the forging of the Rings in <strong>Eregion</strong> and the One in <strong>Mount Doom</strong>, the raising of <strong>Barad-dûr</strong>, the Corsair haven at <strong>Umbar</strong>, the Last Alliance on <strong>Dagorlad</strong>, and the loss of the Ring at the <strong>Gladden Fields</strong>.',
+            'What does fall inside the map spans the whole legendarium, edge to edge. <strong>Cuiviénen</strong>, where the Elves awoke, sits at x&nbsp;7091, at the far eastern limit of the parchment; the <strong>Meneltarma</strong> of Númenor sits at x&nbsp;237, out in the western sea. Between them: Durin waking at <strong>Khazad-dûm</strong>, the Dwarven cities of <strong>Ered Luin</strong>, the founding of <strong>Lindon</strong> and the <strong>Grey Havens</strong> after Beleriand’s ruin, the forging of the Rings in <strong>Eregion</strong> and the One in <strong>Mount Doom</strong> &mdash; the Second Age story that <em>The Rings of Power</em> series dramatises &mdash; the raising of <strong>Barad-dûr</strong>, the Corsair haven at <strong>Umbar</strong>, the Last Alliance on <strong>Dagorlad</strong>, and the loss of the Ring at the <strong>Gladden Fields</strong>.',
             'It is the only book on this map whose events run through all three Ages — which is the point of it. For the Third Age story that grows out of these events, start with <a href="/hobbit-map">The Hobbit</a> or open the <a href="/">full map</a>.'
         ]
     }
@@ -473,6 +473,69 @@ function buildBookPages() {
     return built;
 }
 
+// ── A3: hand-written additions for places that searchers ask about ───────
+/* data.js holds one short description per event, shared with the map popups,
+   so it stays short. A handful of places draw far more searches than that
+   can answer — Khazad-dûm and Eregion took off when The Rings of Power's
+   third season (set in the Second Age) premiered in November 2026. These
+   entries give such a place its own title, meta description and extra
+   sections without touching the popup text. Paragraphs are raw HTML. */
+const PLACE_EXTRAS = {
+    'khazad-dum': {
+        title: 'Khazad-dûm: Map and History of the Dwarf Kingdom of Moria',
+        description: 'Where Khazad-dûm lies beneath the Misty Mountains, its Second Age height beside Eregion, and how the greatest Dwarf kingdom became Moria.',
+        sections: [
+            {
+                h2: 'Where is Khazad-dûm?',
+                paras: [
+                    'Khazad-dûm, the Dwarrowdelf, lies under the middle of the Misty Mountains, beneath three great peaks: <a href="/places/caradhras/">Caradhras</a>, <a href="/places/celebdil/">Celebdil</a> and <a href="/places/fanuidhol/">Fanuidhol</a> &mdash; Barazinbar, Zirakzigil and Bundushathûr in the Dwarves’ own tongue. Its halls ran right through the range. The East-gate opened onto Dimrill Dale and the Mirrormere, where Durin first looked into the water; the West-gate, the <a href="/places/doors-of-durin/">Doors of Durin</a>, faced the Elven land of <a href="/places/eregion/">Eregion</a>.',
+                    'On this map it sits at x&nbsp;4000, y&nbsp;1490, east of the Shire and almost directly south of Rivendell. <a href="/?fly=4000,1490&amp;event=Khazad-d%C3%BBm%20%E2%80%94%20The%20Awakening%20of%20Durin">Open it on the interactive map</a> to see how the mountains divide Eriador from the Vale of Anduin, and why a road under them mattered.'
+                ]
+            },
+            {
+                h2: 'Khazad-dûm in the Second Age',
+                paras: [
+                    'The Second Age was Khazad-dûm’s height. Mithril, found nowhere else in the world, made it the wealthiest of the Dwarf kingdoms, and that wealth drew the Noldor to settle in Eregion at its doors around Second Age 750. What followed was the closest friendship Elves and Dwarves ever had. The West-gate itself records it: <em>“I, Narvi, made them. Celebrimbor of Hollin drew these signs.”</em>',
+                    'Durin’s line held one of the Seven Rings &mdash; the Dwarves of Durin’s house said it was given to Durin III by the Elven-smiths themselves, not by Sauron. When Sauron overran Eregion in Second Age 1697, the Dwarves of Khazad-dûm came out to fight beside Elrond’s forces, then withdrew and shut their doors. This is the era in which Amazon’s series <em>The Rings of Power</em> is set.'
+                ]
+            },
+            {
+                h2: 'From Khazad-dûm to Moria',
+                paras: [
+                    'In Third Age 1980 the Dwarves, delving ever deeper for mithril beneath Barazinbar, woke a Balrog that had hidden there since the end of the First Age. It slew Durin VI and, a year later, his son Náin I, and the Dwarves fled. From then on the Elves called the place Moria, the Black Pit. Balin led a colony back in Third Age 2989; it was destroyed within five years.',
+                    'In January 3019 the Fellowship passed through it from west to east, and Gandalf fell with the Balrog at the Bridge of Khazad-dûm. The <a href="/places/moria/">Moria page</a> follows that crossing.'
+                ]
+            }
+        ]
+    },
+    'eregion': {
+        title: 'Eregion Map: Where the Rings of Power Were Forged',
+        description: 'Where Eregion (Hollin) lies on the map of Middle-earth: the Elven-smiths’ realm at Moria’s West-gate, where Celebrimbor forged the Rings of Power.',
+        sections: [
+            {
+                h2: 'Where is Eregion?',
+                paras: [
+                    'Eregion &mdash; Hollin in the Common Speech, named for its holly trees &mdash; lies in eastern Eriador, against the western feet of the Misty Mountains. Its eastern edge is the West-gate of <a href="/places/khazad-dum/">Khazad-dûm</a>, the <a href="/places/doors-of-durin/">Doors of Durin</a>; <a href="/places/rivendell/">Rivendell</a> lies to its north. Its chief city was Ost-in-Edhil, the Fortress of the Elves.',
+                    'On this map it sits at x&nbsp;3885, y&nbsp;1520, just west of the mountains. <a href="/?fly=3885,1520&amp;event=Eregion%20%E2%80%94%20The%20Rings%20of%20Power">Open it on the interactive map</a> to see how close the Elven-smiths lived to the Dwarves of Khazad-dûm, and how far Mount Doom lies to the south-east.'
+                ]
+            },
+            {
+                h2: 'Eregion in the Second Age',
+                paras: [
+                    'The Noldor founded Eregion around Second Age 750, drawn by the mithril of Khazad-dûm. Its lord was Celebrimbor, grandson of Fëanor, and its greatest smiths formed the Gwaith-i-Mírdain, the People of the Jewel-smiths. Around 1200 Sauron came to them in fair form as Annatar, the Lord of Gifts, and taught them. By about 1500 they had begun forging the Rings of Power.',
+                    'Celebrimbor made the Three alone, without Sauron’s hand, and finished them around 1590. About 1600 Sauron forged the <a href="/places/mount-doom/">One Ring in Mount Doom</a>, and the moment he put it on the Elves knew him. The War of the Elves and Sauron began in 1693. In 1697 Eregion was laid waste and Celebrimbor slain; the Dwarves shut the gates of Khazad-dûm, and Elrond led the survivors north to found Rivendell. That war is where the third season of <em>The Rings of Power</em> picks up.'
+                ]
+            },
+            {
+                h2: 'Hollin in the Third Age',
+                paras: [
+                    'Eregion never recovered. By the time of <em>The Lord of the Rings</em> it was empty country, with only the holly trees and broken stones to show the Elves had lived there. The Fellowship crossed it in January 3019; Legolas heard the stones lament the Elves who made them, and flocks of crebain spied on the company from above. After the snow drove them off Caradhras, they turned to the old West-gate that Eregion and Khazad-dûm had built together.'
+                ]
+            }
+        ]
+    }
+};
+
 // ── A3: one page per place ───────────────────────────────────────────────
 function buildPlacePages() {
     const indexable = [];
@@ -480,6 +543,9 @@ function buildPlacePages() {
 
     PLACES.forEach((place, i) => {
         const first = place.events[0];
+        const extra = PLACE_EXTRAS[place.slug] || {};
+        const pageTitle = extra.title || `${place.name} — Map of Middle-earth`;
+        const pageDesc = extra.description || metaDescription(place.prose);
         const prev = PLACES[i - 1];
         const next = PLACES[i + 1];
         const indexed = isIndexable(place);
@@ -506,6 +572,11 @@ function buildPlacePages() {
                 : '';
             return heading + `        <p>${esc(evt.description)}</p>\n` + figures;
         }).join('\n');
+
+        const extraSections = (extra.sections || []).map(sec =>
+            `        <h2>${esc(sec.h2)}</h2>\n` +
+            sec.paras.map(par => `        <p>${par}</p>`).join('\n\n')
+        ).join('\n\n');
 
         const facts = `        <div class="table-wrap">
             <table>
@@ -544,8 +615,8 @@ ${next ? `            <a href="${pagePathFor(next)}">${esc(next.name)}</a> &#859
             {
                 '@context': 'https://schema.org',
                 '@type': 'WebPage',
-                name: `${place.name} — Map of Middle-earth`,
-                description: metaDescription(place.prose),
+                name: pageTitle,
+                description: pageDesc,
                 url: `${SITE}${pagePathFor(place)}`,
                 isPartOf: { '@type': 'WebSite', name: 'Middle-earth Interactive Map', url: `${SITE}/` },
                 about: { '@type': 'Place', name: place.name, description: place.prose }
@@ -564,14 +635,14 @@ ${next ? `            <a href="${pagePathFor(next)}">${esc(next.name)}</a> &#859
         // escape each name, then join with the entity — escaping the joined
         // string would turn "&middot;" into "&amp;middot;"
         const eventNames = place.events.map(e => eventName(e)).filter(Boolean).map(esc);
-        const body = [cropImg, eventSections, facts, relatedBlock, routesBlock, nearBlock, walk]
+        const body = [cropImg, eventSections, extraSections, facts, relatedBlock, routesBlock, nearBlock, walk]
             .filter(Boolean).join('\n\n');
 
         const dir = path.join('places', place.slug);
         fs.mkdirSync(dir, { recursive: true });
         fs.writeFileSync(path.join(dir, 'index.html'), layout({
-            title: `${place.name} — Map of Middle-earth`,
-            description: metaDescription(place.prose),
+            title: pageTitle,
+            description: pageDesc,
             canonical: pagePathFor(place),
             h1: esc(place.name),
             standfirst: eventNames.join(' &middot; '),
