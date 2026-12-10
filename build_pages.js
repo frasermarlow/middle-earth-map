@@ -208,6 +208,8 @@ ${rows}
 function layout(opts) {
     const { title, description, canonical, h1, standfirst, byline, body,
             jsonLd, activeNav } = opts;
+    const og = opts.ogImage || { url: `${SITE}/og-image.jpg`, width: 1200, height: 630,
+        alt: 'Map of Middle-earth on aged parchment, showing the Shire, Rohan, Gondor and Mordor' };
     const nav = [
         ['/', 'Map', '&#x1f5fa;&#xfe0e;', 'map'],
         ['/timeline.html', 'Timeline', '&#x23f3;&#xfe0e;', 'timeline'],
@@ -231,14 +233,14 @@ ${opts.noindex ? '    <meta name="robots" content="noindex, follow">\n' : ''}
     <meta property="og:title" content="${esc(title)}">
     <meta property="og:description" content="${esc(description)}">
     <meta property="og:url" content="${SITE}${canonical}">
-    <meta property="og:image" content="${SITE}/og-image.jpg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Map of Middle-earth on aged parchment, showing the Shire, Rohan, Gondor and Mordor">
+    <meta property="og:image" content="${og.url}">
+    <meta property="og:image:width" content="${og.width}">
+    <meta property="og:image:height" content="${og.height}">
+    <meta property="og:image:alt" content="${esc(og.alt)}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="${esc(title)}">
     <meta name="twitter:description" content="${esc(description)}">
-    <meta name="twitter:image" content="${SITE}/og-image.jpg">
+    <meta name="twitter:image" content="${og.url}">
     <link rel="stylesheet" href="/assets/page.css">
 ${jsonLd ? '    <script type="application/ld+json">\n' + JSON.stringify(jsonLd, null, 4).replace(/^/gm, '    ') + '\n    </script>\n' : ''}</head>
 <body>
@@ -284,7 +286,7 @@ ${byEra.map(g => `            <a href="#${anchor(g.name)}">${esc(g.name)}<span>$
 
     const intro = `        <p>Every place plotted on the <a href="/">interactive map of Middle-earth</a>, in the order the events happen. ${events.length} places across the three Ages, drawn from The Silmarillion, The Hobbit and The Lord of the Rings. Each name opens that place's own page where it has one, and otherwise goes straight to its marker on the map; the <a href="/timeline.html">timeline</a> shows the same events chronologically.</p>
 
-        <p>Two books have their own page: <a href="/hobbit-map">The Hobbit</a>, whose fifteen places run the width of the map in a single year, and <a href="/silmarillion-map">The Silmarillion</a>, whose thirteen span all three Ages.</p>
+        <p>Two books have their own page: <a href="/hobbit-map">The Hobbit</a>, whose fifteen places run the width of the map in a single year, and <a href="/silmarillion-map">The Silmarillion</a>, whose thirteen span all three Ages. The places of Amazon’s Second Age series have their own page too: the <a href="/rings-of-power-map">Rings of Power map</a>.</p>
 
         <p>Each row shows that place as it appears on the parchment, with its <strong>x, y</strong> position on the ${IMG_W}&nbsp;&times;&nbsp;${IMG_H} base map &mdash; the coordinates the map's own deep links use, so <code>/?fly=x,y</code> centres the map on a point. The same data, including the full descriptions, is published as <a href="/locations.json">locations.json</a>.</p>`;
 
@@ -399,7 +401,7 @@ const BOOK_PAGES = [
         prose: [
             'These are the places from <em>The Silmarillion</em> and the elder days that this map can show. You can <a href="/?book=silmarillion">open the map with only these places</a> marked, or find them among the rest in the <a href="/places/">full gazetteer</a>.',
             'One thing is worth saying plainly, because it explains why the list is short. This is a <strong>Third Age map</strong>. Beleriand — the stage for almost all of <em>The Silmarillion</em>, with Doriath, Gondolin, Nargothrond and the rest — lay west of the Blue Mountains, and was broken and drowned in the War of Wrath at the First Age’s end. It is not off to one side of this map; it is under the sea beyond its western edge. What survived are peaks: the map carries <a href="/?fly=1202,752&amp;event=Himling%20%E2%80%94%20Remnant%20of%20Beleriand">Himling</a>, once Himring where Maedhros held his fortress, and <a href="/?fly=747,874&amp;event=Tol%20Fuin%20%E2%80%94%20Remnant%20of%20Dorthonion">Tol Fuin</a>, all that is left above water of Dorthonion. Both are filed under Appendices rather than here.',
-            'What does fall inside the map spans the whole legendarium, edge to edge. <strong>Cuiviénen</strong>, where the Elves awoke, sits at x&nbsp;7091, at the far eastern limit of the parchment; the <strong>Meneltarma</strong> of Númenor sits at x&nbsp;237, out in the western sea. Between them: Durin waking at <strong>Khazad-dûm</strong>, the Dwarven cities of <strong>Ered Luin</strong>, the founding of <strong>Lindon</strong> and the <strong>Grey Havens</strong> after Beleriand’s ruin, the forging of the Rings in <strong>Eregion</strong> and the One in <strong>Mount Doom</strong> &mdash; the Second Age story that <em>The Rings of Power</em> series dramatises &mdash; the raising of <strong>Barad-dûr</strong>, the Corsair haven at <strong>Umbar</strong>, the Last Alliance on <strong>Dagorlad</strong>, and the loss of the Ring at the <strong>Gladden Fields</strong>.',
+            'What does fall inside the map spans the whole legendarium, edge to edge. <strong>Cuiviénen</strong>, where the Elves awoke, sits at x&nbsp;7091, at the far eastern limit of the parchment; the <strong>Meneltarma</strong> of Númenor sits at x&nbsp;237, out in the western sea. Between them: Durin waking at <strong>Khazad-dûm</strong>, the Dwarven cities of <strong>Ered Luin</strong>, the founding of <strong>Lindon</strong> and the <strong>Grey Havens</strong> after Beleriand’s ruin, the forging of the Rings in <strong>Eregion</strong> and the One in <strong>Mount Doom</strong> &mdash; the Second Age story that <em>The Rings of Power</em> series dramatises, mapped season by season on the <a href="/rings-of-power-map">Rings of Power map</a> &mdash; the raising of <strong>Barad-dûr</strong>, the Corsair haven at <strong>Umbar</strong>, the Last Alliance on <strong>Dagorlad</strong>, and the loss of the Ring at the <strong>Gladden Fields</strong>.',
             'It is the only book on this map whose events run through all three Ages — which is the point of it. For the Third Age story that grows out of these events, start with <a href="/hobbit-map">The Hobbit</a> or open the <a href="/">full map</a>.'
         ]
     }
@@ -532,6 +534,21 @@ const PLACE_EXTRAS = {
         rop: [
             'Eregion is the heart of the first two seasons. In season 1 Elrond brings Celebrimbor to build a great forge there, and the three Elven rings are made. In season 2 Sauron, as Annatar, works beside Celebrimbor on the Seven and the Nine, and the season ends with the siege of Eregion and Celebrimbor’s death. The realm does not appear in season 3.',
             'The show reverses Tolkien’s order. In the books the Three were made last, by Celebrimbor alone, after Sauron had left Eregion. The series makes them first.'
+        ]
+    },
+    'northern-waste': {
+        title: 'Forodwaith Map: The Northern Waste of Middle-earth',
+        description: 'Where Forodwaith, the Northern Waste, lies in Middle-earth: the frozen far north, where The Rings of Power opens with Galadriel’s hunt for Sauron.',
+        h1: 'Forodwaith (the Northern Waste)',
+        rop: [
+            'Forodwaith is where <em>The Rings of Power</em> begins. Season 1 opens with Galadriel leading a company of Elves into the frozen north on Sauron’s trail. They find an abandoned fortress marked with his sign before her companions refuse to go further.',
+            'The expedition is the show’s invention. Tolkien’s Galadriel distrusted Sauron, but the books give her no hunt for him in the north.'
+        ]
+    },
+    'mirkwood': {
+        rop: [
+            'The Greenwood appears in season 3, when a Great Eagle carries Galadriel and Celeborn there from <a href="/places/mount-gundabad/">Gundabad</a>.',
+            'In the Second Age the forest was still Greenwood the Great, home of the Silvan Elves. It did not darken into Mirkwood until Sauron settled at <a href="/places/dol-guldur/">Dol Guldur</a>, around Third Age 1050.'
         ]
     },
     'mount-gundabad': {
@@ -778,10 +795,219 @@ const ROP_PLACES = [
     { slug: 'rivendell', label: 'Rivendell', seasons: [2, 3] },
     { slug: 'mount-gundabad', label: 'Gundabad', seasons: [3] },
     { slug: 'barad-dur', label: 'Barad-dûr', seasons: [3] },
-    { slug: 'umbar', label: 'Umbar', seasons: [3] }
+    { slug: 'umbar', label: 'Umbar', seasons: [3] },
+    { slug: 'northern-waste', label: 'Forodwaith', seasons: [1] },
+    { slug: 'mirkwood', label: 'The Greenwood', seasons: [3] }
 ];
 const seasonLabel = s => (s.length > 1 ? 'seasons ' : 'season ') +
     (s.length > 2 ? `${s[0]}&ndash;${s[s.length - 1]}` : s.join(' and '));
+
+// ── Rings of Power landing page ──────────────────────────────────────────
+/* /rings-of-power-map answers the searches the series sends here: "rings of
+   power map", "map of middle earth rings of power", "second age map" and
+   "rings of power map vs lord of the rings map". It is built from ROP_PLACES
+   and the season lists below, so a season added there shows up here, on the
+   overview image (generate_rop_map.py) and on every show location's page.
+   Season content follows the series' episode synopses; canon notes follow
+   Tolkien. Keep the two apart: that contrast is what the page is for. */
+const ROP_SEASONS = [
+    {
+        n: 1, aired: '1 September to 14 October 2022',
+        intro: 'The first season sets up the world: the Elves hunting for Sauron, the Dwarves’ mithril, the Men of the Southlands, the island of Númenor, and a stranger who falls from the sky among the Harfoots.',
+        places: [
+            ['northern-waste', 'Forodwaith', 'The series opens in the frozen north, where Galadriel leads a company of Elves hunting for Sauron and finds a fortress marked with his sign.'],
+            ['forlindon', 'Lindon', 'Gil-galad’s court. Galadriel returns from the north, and Elrond is sent to help Celebrimbor in Eregion.'],
+            ['eregion', 'Eregion', 'Celebrimbor plans a great forge. At the season’s end the three Elven rings are made here.'],
+            ['khazad-dum', 'Khazad-dûm', 'Elrond asks his friend Prince Durin IV for help, and the Dwarves’ new vein of mithril draws the Elves’ interest.'],
+            ['meneltarma', 'Númenor', 'Galadriel and Halbrand reach the island, and Queen Regent Míriel sails with a force to the Southlands.'],
+            ['mount-doom', 'The Southlands and Mount Doom', 'Arondir, Bronwyn and the villagers of Tirharad face Adar’s Orcs. The eruption of Mount Doom buries the Southlands in ash, and they become Mordor.']
+        ]
+    },
+    {
+        n: 2, aired: '29 August to 3 October 2024',
+        intro: 'The second season is the forging of the Rings and the fall of Eregion. It also opens two new fronts: Rhûn in the east, and the Númenórean colony at Pelargir.',
+        places: [
+            ['eregion', 'Eregion', 'Sauron, disguised as Annatar, works beside Celebrimbor on the Seven and the Nine. Adar’s Orcs besiege the city, and Celebrimbor is killed.'],
+            ['khazad-dum', 'Khazad-dûm', 'King Durin III is consumed by his Dwarven ring and digs until he wakes the Balrog.'],
+            ['meneltarma', 'Númenor', 'Pharazôn takes the throne from Míriel, and the island turns against the Elves.'],
+            ['sea-of-rhun', 'Rhûn', 'The Stranger and the Harfoots cross Rhûn’s deserts, meet Tom Bombadil, and confront the Dark Wizard.'],
+            ['pelargir', 'Pelargir', 'Isildur makes his way to this old Númenórean colony, and Kemen claims it as an outpost.'],
+            ['rivendell', 'Rivendell', 'At the season’s close, Eregion’s survivors find a hidden valley to the north.']
+        ]
+    },
+    {
+        n: 3, aired: '11 to 24 November 2026',
+        intro: 'The third season is the forging of the One Ring. It moves the story north to Gundabad, east to Barad-dûr, and ends with Númenor’s army landing at Umbar.',
+        places: [
+            ['khazad-dum', 'Khazad-dûm', 'Durin IV hides the Dwarven rings, his kinsman Thrain challenges him, and the family is driven out.'],
+            ['mount-gundabad', 'Gundabad', 'Galadriel and Arondir find Celeborn alive as a captive. Arondir is killed, and Galadriel and Celeborn escape on a Great Eagle.'],
+            ['mirkwood', 'The Greenwood', 'The Eagle carries Galadriel and Celeborn to the Greenwood, long before it darkened into Mirkwood.'],
+            ['barad-dur', 'Barad-dûr', 'Sauron’s seat. He gives rings to Men here and, in the finale, proclaims the One Ring.'],
+            ['mount-doom', 'Mount Doom', 'Sauron forges the One Ring in its fires.'],
+            ['sea-of-rhun', 'Rhûn', 'Khamûl takes power with a ring, Gandalf is captured, and the Dark Wizard is revealed as Pallando.'],
+            ['meneltarma', 'Númenor', 'Pharazôn and Míriel marry, and the Númenórean armada sails for Middle-earth.'],
+            ['forlindon', 'Lindon', 'Protected by the Elven rings. Elrond persuades Gil-galad to seek Númenor’s help.'],
+            ['pelargir', 'Pelargir', 'Men from Pelargir go with Theo into Mordor.'],
+            ['umbar', 'Umbar', 'The Númenórean army lands here in the finale, and Sauron surrenders to Pharazôn.']
+        ]
+    }
+];
+
+/* Second Age (the show) beside the Third Age (The Lord of the Rings): the
+   comparison people search for as "rings of power map vs lord of the rings
+   map". Canon dates throughout. */
+const AGE_COMPARE = [
+    ['Númenor', 'An island kingdom in the western sea, the greatest realm of Men.', 'Gone. It sank in Second Age 3319.', 'meneltarma'],
+    ['Eregion', 'The Elven-smiths’ realm, where the Rings of Power were made.', 'Hollin: empty country and broken stones. Sauron laid it waste in 1697.', 'eregion'],
+    ['Khazad-dûm', 'The greatest Dwarf kingdom, at the height of its wealth.', 'Moria, the Black Pit, abandoned since the Balrog woke in Third Age 1980.', 'khazad-dum'],
+    ['The Greenwood', 'Greenwood the Great, the forest of the Silvan Elves.', 'Mirkwood, darkened by Sauron from Dol Guldur.', 'mirkwood'],
+    ['Mordor', 'Sauron’s realm from about Second Age 1000; in the show, born when Mount Doom buries the Southlands.', 'Sauron’s realm again, guarded by the Black Gate.', 'barad-dur'],
+    ['Gondor and Arnor', 'Not yet founded. Pelargir and Umbar are Númenórean havens on the coast.', 'The two kingdoms of Elendil’s heirs, founded after Númenor fell.', null],
+    ['Rivendell', 'Founded by Elrond in Second Age 1697, as Eregion fell.', 'The Last Homely House, where the Fellowship is formed.', 'rivendell'],
+    ['The Shire', 'Not yet settled. The show’s Harfoots wander the wild lands to the east.', 'The hobbits’ home since Third Age 1601.', 'the-shire'],
+    ['Lindon', 'Gil-galad’s kingdom, the strongest Elven realm in Middle-earth.', 'Still Elvish, but emptying as the Elves sail from the Grey Havens.', 'forlindon']
+];
+
+const ROP_FAQ = [
+    ['Is this an official Rings of Power map?',
+     'No. It is an unofficial fan resource. The show’s locations are placed on a parchment map of Middle-earth where Tolkien puts them, and each place page sets what the series shows beside what the books say.'],
+    ['Where is Númenor on the map?',
+     'Far out in the western sea, beyond the map’s left edge in most versions. This map marks it at the bottom-left, where the island stood before it sank at the end of the Second Age. Maps of The Lord of the Rings leave it out because by then it no longer existed.'],
+    ['Is Khazad-dûm the same as Moria?',
+     'Yes. Khazad-dûm is the Dwarves’ own name for their kingdom under the Misty Mountains. The Elves called it Moria, the Black Pit, after the Dwarves woke a Balrog and fled in Third Age 1980. The Rings of Power shows it in its Second Age glory, as Khazad-dûm.'],
+    ['Where are the Southlands in The Rings of Power?',
+     'The Southlands are the show’s own invention: the land of Men that Mount Doom’s eruption turns into Mordor at the end of season 1. Tirharad, Bronwyn and Arondir’s village, is invented too. In Tolkien, Mordor was Sauron’s land from about Second Age 1000 and was not made by an eruption.'],
+    ['Where were the Rings of Power forged?',
+     'The Three, the Seven and the Nine were made in Eregion, beside the West-gate of Khazad-dûm. The One Ring was forged by Sauron in Mount Doom, in Mordor.'],
+    ['How far is Eregion from Khazad-dûm?',
+     'They were neighbours. Eregion’s eastern border was the West-gate of Khazad-dûm, the Doors of Durin, so Elves and Dwarves could walk between them. That closeness is why the Elven-smiths settled there.'],
+    ['Does the show follow Tolkien’s geography?',
+     'Mostly. Lindon, Eregion, Khazad-dûm, Númenor, Pelargir, Umbar, Rhûn and Gundabad all sit where Tolkien put them. The main changes are the invented Southlands, Tom Bombadil living in Rhûn rather than the Old Forest, and a much shorter timeline: events Tolkien spread across three thousand years happen within a few lifetimes.']
+];
+
+function buildRopPage() {
+    const slug = 'rings-of-power-map';
+    const title = 'Rings of Power Map: Every Location on the Middle-earth Map';
+    const description = 'An unofficial Rings of Power map of Middle-earth: every location in seasons 1–3, where each lies, and how the Second Age differs from Lord of the Rings.';
+    const placeBySlug = Object.fromEntries(PLACES.map(pl => [pl.slug, pl]));
+    const thumbOf = s => `/assets/thumbs/${placeBySlug[s].events[0].id}.jpg`;
+    const flyOf = s => mapUrl(placeBySlug[s].events[0]);
+
+    const row = ([s, label, line]) => {
+        const href = `/places/${s}/`;
+        return `                <li class="place-row">
+                    <a class="place-thumb" href="${href}" tabindex="-1" aria-hidden="true"><img src="${thumbOf(s)}" width="144" height="81" loading="lazy" alt=""></a>
+                    <div class="place-body">
+                        <a class="place-name" href="${href}">${esc(label)}</a>
+                        <p class="place-snippet">${esc(line)}</p>
+                    </div>
+                    <div class="place-meta">
+                        <span class="place-date"><a href="${esc(flyOf(s))}">show on the map</a></span>
+                    </div>
+                </li>`;
+    };
+
+    const seasons = ROP_SEASONS.map(season => `        <section id="season-${season.n}">
+        <h2><span class="num">${season.places.length} places</span>Season ${season.n} locations</h2>
+        <p><em>Aired ${esc(season.aired)}.</em> ${esc(season.intro)}</p>
+        <ul class="place-list">
+${season.places.map(row).join('\n')}
+        </ul>
+        </section>`).join('\n\n');
+
+    const allRows = ROP_PLACES.map(r => `            <li><a href="/places/${r.slug}/">${esc(r.label)}</a> &mdash; ${seasonLabel(r.seasons)}</li>`).join('\n');
+
+    const compare = `        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Place</th><th>Second Age (<em>The Rings of Power</em>)</th><th>Third Age (<em>The Lord of the Rings</em>)</th></tr></thead>
+                <tbody>
+${AGE_COMPARE.map(([name, sa, ta, s]) => `                    <tr><th>${s ? `<a href="/places/${s}/">${esc(name)}</a>` : esc(name)}</th><td>${esc(sa)}</td><td>${esc(ta)}</td></tr>`).join('\n')}
+                </tbody>
+            </table>
+        </div>`;
+
+    const faq = ROP_FAQ.map(([q, a]) => `        <h3>${esc(q)}</h3>\n        <p>${esc(a)}</p>`).join('\n\n');
+
+    const body = `        <figure>
+            <a href="/assets/rings-of-power-map.jpg"><img src="/assets/rings-of-power-map.jpg" width="1600" height="914" alt="Map of Middle-earth marking the locations of The Rings of Power: Lindon, Númenor, Eregion, Khazad-dûm, Rivendell, Gundabad, the Greenwood, Rhûn, Barad-dûr, Mount Doom, the Southlands, Pelargir, Umbar and Forodwaith"></a>
+            <figcaption>The locations of <em>The Rings of Power</em> on the parchment map of Middle-earth. The hollow marker is the Southlands, a region the show invented. <a href="/">Open the interactive map</a> to pan, zoom or switch to the satellite view.</figcaption>
+        </figure>
+
+        <p><em>The Rings of Power</em> is set in the Second Age of Middle-earth, thousands of years before <em>The Hobbit</em> and <em>The Lord of the Rings</em>. The land is almost the same shape: Beleriand had already sunk at the end of the First Age, so the coast is the one on every Lord of the Rings map. What is different is who lives on it. Númenor still stands in the western sea, the Elves of Eregion are forging rings beside the Dwarves of Khazad-dûm, and Gondor, Rohan and the Shire do not exist yet.</p>
+
+        <p>This page places every location in the series on a map of Middle-earth, season by season. Each one links to its own page, which explains where it lies and sets what the show does beside what Tolkien wrote. This is an unofficial fan resource, not affiliated with Amazon or the Tolkien Estate.</p>
+
+        <h2>Every Rings of Power location</h2>
+        <ul>
+${allRows}
+        </ul>
+
+${seasons}
+
+        <h2>Rings of Power map vs Lord of the Rings map</h2>
+        <p>The show and the books share one map, but the Second Age and the Third Age look very different on it. Here is what changes at the places the series visits.</p>
+${compare}
+
+        <h2>Places the show invents</h2>
+        <p>Most of the series happens in places Tolkien named. A few are its own:</p>
+        <ul>
+            <li><strong>The Southlands</strong> &mdash; a land of Men watched over by Elves, which Mount Doom’s eruption turns into Mordor at the end of season 1. Tolkien’s Mordor was Sauron’s from about Second Age 1000.</li>
+            <li><strong>Tirharad</strong> &mdash; the Southlands village of Bronwyn and Theo.</li>
+            <li><strong>Tom Bombadil in Rhûn</strong> &mdash; Bombadil is Tolkien’s, but he lives in the Old Forest by the Shire, not in the deserts of the east.</li>
+            <li><strong>Celeborn’s captivity at Gundabad</strong> &mdash; season 3’s story. Tolkien gives Celeborn no imprisonment in the Second Age.</li>
+        </ul>
+        <p>The biggest change is time. Tolkien spreads the forging of the Rings, the fall of Eregion and the rise of Ar-Pharazôn across nearly two thousand years. The series compresses them into a few lifetimes, so Isildur is a young man while the Rings are being forged; in the books he was born some fifteen hundred years after Celebrimbor died.</p>
+
+        <h2>Questions about the Rings of Power map</h2>
+${faq}
+
+        <p>For the elder days before the Second Age, see <a href="/silmarillion-map">The Silmarillion on the map</a>. For every place across all three Ages, see the <a href="/places/">full gazetteer</a>.</p>`;
+
+    const listed = ROP_PLACES.map(r => [r.slug, r.label]);
+
+    const jsonLd = [
+        {
+            '@context': 'https://schema.org',
+            '@type': 'CollectionPage',
+            name: title,
+            description,
+            url: `${SITE}/${slug}`,
+            image: `${SITE}/assets/rings-of-power-map.jpg`,
+            isPartOf: { '@type': 'WebSite', name: 'Middle-earth Interactive Map', url: `${SITE}/` },
+            about: { '@type': 'TVSeries', name: 'The Lord of the Rings: The Rings of Power' },
+            mainEntity: {
+                '@type': 'ItemList',
+                numberOfItems: listed.length,
+                itemListElement: listed.map(([s, label], i) => ({
+                    '@type': 'ListItem', position: i + 1, name: label, url: `${SITE}/places/${s}/`
+                }))
+            }
+        },
+        {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: ROP_FAQ.map(([q, a]) => ({
+                '@type': 'Question', name: q,
+                acceptedAnswer: { '@type': 'Answer', text: a }
+            }))
+        }
+    ];
+
+    fs.writeFileSync(`${slug}.html`, layout({
+        title,
+        description,
+        canonical: `/${slug}`,
+        h1: 'The Rings of Power map of Middle-earth',
+        standfirst: 'Every location in Amazon’s Second Age series, placed on the map of Middle-earth, from Lindon in the west to Rhûn in the east and Númenor out in the sea.',
+        byline: `${listed.length} places &middot; seasons 1&ndash;3 &middot; <a href="#season-1">season 1</a> &middot; <a href="#season-2">season 2</a> &middot; <a href="#season-3">season 3</a>`,
+        body,
+        jsonLd,
+        activeNav: 'places',
+        ogImage: { url: `${SITE}/assets/rings-of-power-map.jpg`, width: 1600, height: 914,
+                   alt: 'The locations of The Rings of Power marked on a parchment map of Middle-earth' }
+    }));
+    return { slug, count: listed.length };
+}
 
 // ── A3: one page per place ───────────────────────────────────────────────
 function buildPlacePages() {
@@ -830,7 +1056,7 @@ function buildPlacePages() {
         ).join('\n\n');
 
         const ropBlock = rop ? `        <h2>Rings of Power locations on the map</h2>
-        <p>Where the places in Amazon’s <em>The Rings of Power</em> lie, with the seasons each appears in. This is an unofficial fan resource; each page sets the show beside what Tolkien wrote.</p>
+        <p>Where the places in Amazon’s <em>The Rings of Power</em> lie, with the seasons each appears in. See them all together, season by season, on the <a href="/rings-of-power-map">Rings of Power map</a>. This is an unofficial fan resource; each page sets the show beside what Tolkien wrote.</p>
         <ul>
 ${ROP_PLACES.filter(r => r !== rop).map(r => `            <li><a href="/places/${r.slug}/">${esc(r.label)}</a> &mdash; ${seasonLabel(r.seasons)}</li>`).join('\n')}
         </ul>` : '';
@@ -968,9 +1194,11 @@ fs.writeFileSync('.crops.json', JSON.stringify({
 }, null, 1) + '\n');
 const places = buildPlaces();
 const books = buildBookPages();
+const ropPage = buildRopPage();
 /* Only indexable pages go in the sitemap — listing a noindex URL asks Google
    to index something the page itself refuses. */
 const urlCount = buildSitemap([
+    { loc: `/${ropPage.slug}`, priority: '0.8' },
     ...books.map(b => ({ loc: `/${b.slug}`, priority: '0.7' })),
     ...leaves.indexable.map(pl => ({ loc: pagePathFor(pl), priority: '0.5' }))
 ]);
@@ -978,6 +1206,7 @@ console.log(`places/*         ${PLACES.length} place pages — ${leaves.indexabl
 console.log(`places/index    ${places.count} places`);
 console.log(`locations.json   ${(fs.statSync('locations.json').size / 1024).toFixed(0)} KB`);
 books.forEach(b => console.log(`${(b.slug + '.html').padEnd(17)}${b.count} places`));
+console.log(`${ropPage.slug}.html  ${ropPage.count} places`);
 console.log(`sitemap.xml      ${urlCount} URLs`);
 if (leaves.noindexed.length) {
     console.log('\nnoindex — expand the description past ' + INDEX_FLOOR + ' characters to promote:');

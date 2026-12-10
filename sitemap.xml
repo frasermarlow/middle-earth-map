@@ -36,6 +36,12 @@
     </image:image>
   </url>
   <url>
+    <loc>https://middle-earth-interactive-map.web.app/rings-of-power-map</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://middle-earth-interactive-map.web.app/hobbit-map</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>

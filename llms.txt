@@ -11,6 +11,7 @@
 - [Places](https://middle-earth-interactive-map.web.app/places/): Gazetteer of all 128 places, with the book, the Age and year, map coordinates and what happened at each.
 - [The Hobbit map](https://middle-earth-interactive-map.web.app/hobbit-map): The 15 places of The Hobbit, west to east from Bag End to Erebor, all in Third Age 2941.
 - [The Silmarillion map](https://middle-earth-interactive-map.web.app/silmarillion-map): The 13 elder-days places, and why Beleriand is absent from a Third Age map.
+- [The Rings of Power map](https://middle-earth-interactive-map.web.app/rings-of-power-map): Every location in Amazon's The Rings of Power (seasons 1–3), season by season, with how the Second Age map differs from The Lord of the Rings and where the show departs from Tolkien. Unofficial.
 - [About](https://middle-earth-interactive-map.web.app/about.html): How the map was built — tile pyramid, coordinate system, and the satellite-generation pipeline.
 
 ## Data
