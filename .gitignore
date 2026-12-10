@@ -12,3 +12,6 @@ _test_*.jpg
 
 # build artefact: crop manifest for generate_place_crops.py
 .crops.json
+
+# written by firebase serve
+firebase-debug.log
