@@ -640,7 +640,7 @@ const PLACE_EXTRAS = {
             }
         ],
         rop: [
-            'Mount Doom appears in all three seasons. In season 1 an Orc plot floods a chamber beneath it, and the eruption turns the Southlands into Mordor. In season 2 the shock of it is felt in Khazad-dûm. In season 3 Sauron forges the One Ring in its fires.',
+            'Mount Doom is at the centre of seasons 1 and 3. In season 1 an Orc plot floods a chamber beneath it, and the eruption turns the Southlands into Mordor. In season 3 Sauron forges the One Ring in its fires.',
             'Two of those are inventions. In Tolkien, Mordor did not come from an eruption: it was Sauron’s land from about Second Age 1000, and Orodruin was already there. The show also has the Balrog of Khazad-dûm teach Sauron the mountain’s power. That has no basis in the books, where the Balrog lay hidden until it woke in Third Age 1980.'
         ]
     },
@@ -785,19 +785,50 @@ const PLACE_EXTRAS = {
    show location can walk the others; the season list is what the series
    shows, per its episode synopses, not what Tolkien wrote. */
 const ROP_PLACES = [
-    { slug: 'forlindon', label: 'Lindon', seasons: [1, 2, 3] },
-    { slug: 'meneltarma', label: 'Númenor', seasons: [1, 2, 3] },
-    { slug: 'khazad-dum', label: 'Khazad-dûm', seasons: [1, 2, 3] },
-    { slug: 'mount-doom', label: 'Mount Doom', seasons: [1, 2, 3] },
-    { slug: 'eregion', label: 'Eregion', seasons: [1, 2] },
-    { slug: 'sea-of-rhun', label: 'Rhûn', seasons: [2, 3] },
-    { slug: 'pelargir', label: 'Pelargir', seasons: [2, 3] },
-    { slug: 'rivendell', label: 'Rivendell', seasons: [2, 3] },
-    { slug: 'mount-gundabad', label: 'Gundabad', seasons: [3] },
-    { slug: 'barad-dur', label: 'Barad-dûr', seasons: [3] },
-    { slug: 'umbar', label: 'Umbar', seasons: [3] },
-    { slug: 'northern-waste', label: 'Forodwaith', seasons: [1] },
-    { slug: 'mirkwood', label: 'The Greenwood', seasons: [3] }
+    { slug: 'forlindon', label: 'Lindon', seasons: [1, 2, 3], group: 'elves',
+      tolkien: 'Gil-galad’s kingdom west of the Blue Mountains, the strongest Elven realm of the Second Age.' },
+    { slug: 'meneltarma', label: 'Númenor', seasons: [1, 2, 3], group: 'numenor',
+      tolkien: 'The island kingdom of Men in the western sea. Sauron corrupted it from within, and it sank in Second Age 3319.' },
+    { slug: 'khazad-dum', label: 'Khazad-dûm', seasons: [1, 2, 3], group: 'dwarves',
+      tolkien: 'The great Dwarf kingdom, at its height in the Second Age. The Balrog did not wake until Third Age 1980.' },
+    { slug: 'mount-doom', side: 'left', label: 'Mount Doom', seasons: [1, 3], group: 'sauron',
+      tolkien: 'Where Sauron forged the One Ring, about Second Age 1600, after the Elven rings were made.' },
+    { slug: 'eregion', side: 'left', label: 'Eregion', seasons: [1, 2], group: 'elves',
+      tolkien: 'The Elven-smiths’ realm. Celebrimbor made the Three last, and alone; Sauron laid Eregion waste in 1697.' },
+    { slug: 'sea-of-rhun', label: 'Rhûn', seasons: [2, 3], group: 'east',
+      tolkien: 'The far East of the Easterlings. The Blue Wizards went there; Gandalf did not reach Middle-earth until the Third Age.' },
+    { slug: 'pelargir', label: 'Pelargir', seasons: [2, 3], group: 'numenor',
+      tolkien: 'Built in Second Age 2350 as the haven of the Faithful Númenóreans.' },
+    { slug: 'rivendell', label: 'Rivendell', seasons: [2, 3], group: 'elves',
+      tolkien: 'Founded by Elrond in Second Age 1697 as a refuge for the survivors of Eregion.' },
+    { slug: 'mount-gundabad', label: 'Gundabad', seasons: [3], group: 'sauron',
+      tolkien: 'Where Durin woke, later an Orc-hold. Tolkien gives Celeborn no captivity here.' },
+    { slug: 'barad-dur', label: 'Barad-dûr', seasons: [3], group: 'sauron',
+      tolkien: 'Sauron’s Dark Tower, begun about Second Age 1000 and finished with the One Ring’s power.' },
+    { slug: 'umbar', label: 'Umbar', seasons: [3], group: 'numenor',
+      tolkien: 'Ar-Pharazôn landed here in Second Age 3261 and Sauron surrendered to him, much as the show tells it.' },
+    { slug: 'northern-waste', label: 'Forodwaith', seasons: [1], group: 'elves',
+      tolkien: 'The frozen north. Galadriel’s hunt for Sauron here is the show’s invention.' },
+    { slug: 'mirkwood', label: 'The Greenwood', seasons: [3], group: 'elves',
+      tolkien: 'Greenwood the Great in the Second Age. It darkened into Mirkwood in the Third.' }
+];
+
+/* Groups colour the map's Rings of Power markers by storyline. */
+const ROP_GROUPS = {
+    elves: { label: 'Elven realms', color: '#6fa8c9' },
+    dwarves: { label: 'Dwarves', color: '#c08a3e' },
+    numenor: { label: 'Númenor and its havens', color: '#4f9a80' },
+    sauron: { label: 'Sauron and the Orcs', color: '#b5432f' },
+    east: { label: 'The East', color: '#9a74b4' }
+};
+
+/* The show's own region, with no Tolkien place of its own: on the map only,
+   drawn hollow. Placed inside Mordor, which the Southlands become. */
+const ROP_SHOW_ONLY = [
+    { id: 'southlands', label: 'The Southlands', seasons: [1], group: 'sauron', px: 5250, py: 2760,
+      link: '/rings-of-power-map#season-1',
+      show: { 1: 'A land of Men watched over by Elves, home to Arondir, Bronwyn and the village of Tirharad. Mount Doom’s eruption buries it in ash at the end of season 1, and it becomes Mordor.' },
+      tolkien: 'Invented for the show. Tolkien’s Mordor was Sauron’s land from about Second Age 1000, not made by an eruption.' }
 ];
 const seasonLabel = s => (s.length > 1 ? 'seasons ' : 'season ') +
     (s.length > 2 ? `${s[0]}&ndash;${s[s.length - 1]}` : s.join(' and '));
@@ -832,6 +863,7 @@ const ROP_SEASONS = [
             ['meneltarma', 'Númenor', 'Pharazôn takes the throne from Míriel, and the island turns against the Elves.'],
             ['sea-of-rhun', 'Rhûn', 'The Stranger and the Harfoots cross Rhûn’s deserts, meet Tom Bombadil, and confront the Dark Wizard.'],
             ['pelargir', 'Pelargir', 'Isildur makes his way to this old Númenórean colony, and Kemen claims it as an outpost.'],
+            ['forlindon', 'Lindon', 'Elrond returns to Gil-galad to warn him of the danger in Eregion.'],
             ['rivendell', 'Rivendell', 'At the season’s close, Eregion’s survivors find a hidden valley to the north.']
         ]
     },
@@ -847,6 +879,7 @@ const ROP_SEASONS = [
             ['sea-of-rhun', 'Rhûn', 'Khamûl takes power with a ring, Gandalf is captured, and the Dark Wizard is revealed as Pallando.'],
             ['meneltarma', 'Númenor', 'Pharazôn and Míriel marry, and the Númenórean armada sails for Middle-earth.'],
             ['forlindon', 'Lindon', 'Protected by the Elven rings. Elrond persuades Gil-galad to seek Númenor’s help.'],
+            ['rivendell', 'Rivendell', 'An Elven refuge protected by the Rings of Power. Galadriel is there as the season opens.'],
             ['pelargir', 'Pelargir', 'Men from Pelargir go with Theo into Mordor.'],
             ['umbar', 'Umbar', 'The Númenórean army lands here in the finale, and Sauron surrenders to Pharazôn.']
         ]
@@ -885,15 +918,52 @@ const ROP_FAQ = [
      'Mostly. Lindon, Eregion, Khazad-dûm, Númenor, Pelargir, Umbar, Rhûn and Gundabad all sit where Tolkien put them. The main changes are the invented Southlands, Tom Bombadil living in Rhûn rather than the Old Forest, and a much shorter timeline: events Tolkien spread across three thousand years happen within a few lifetimes.']
 ];
 
+/* rop-data.js feeds the map's Rings of Power view (?layer=rop) from the same
+   lists as the landing page, so the two cannot drift apart. A place's season
+   list must match the seasons whose lists name it; the build stops if not. */
+function buildRopData() {
+    const placeBySlug = Object.fromEntries(PLACES.map(pl => [pl.slug, pl]));
+    const known = new Set(ROP_PLACES.map(r => r.slug));
+    ROP_SEASONS.forEach(s => s.places.forEach(([slug]) => {
+        if (!known.has(slug)) throw new Error(`season ${s.n} names ${slug}, which is not in ROP_PLACES`);
+    }));
+    const items = ROP_PLACES.map(r => {
+        const pl = placeBySlug[r.slug];
+        if (!pl) throw new Error(`ROP_PLACES names ${r.slug}, which has no place page`);
+        const show = {};
+        ROP_SEASONS.forEach(s => {
+            const hit = s.places.find(([slug]) => slug === r.slug);
+            if (hit) show[s.n] = hit[2];
+        });
+        const listed = Object.keys(show).map(Number);
+        if (listed.join() !== r.seasons.join()) {
+            throw new Error(`${r.slug}: ROP_PLACES says seasons ${r.seasons}, season lists say ${listed}`);
+        }
+        if (!ROP_GROUPS[r.group]) throw new Error(`${r.slug}: unknown group ${r.group}`);
+        const e = pl.events[0];
+        return { id: r.slug, label: r.label, seasons: r.seasons, group: r.group, side: r.side || 'right',
+                 px: e.px, py: e.py, link: `/places/${r.slug}/`, show, tolkien: r.tolkien };
+    });
+    ROP_SHOW_ONLY.forEach(x => items.push({ ...x, showOnly: true }));
+    const out = {
+        groups: ROP_GROUPS,
+        seasons: ROP_SEASONS.map(s => ({ n: s.n, aired: s.aired })),
+        places: items
+    };
+    fs.writeFileSync('rop-data.js',
+        '// Generated by build_pages.js — the map\'s Rings of Power view (?layer=rop).\n' +
+        'const ROP_DATA = ' + JSON.stringify(out) + ';\n');
+    return items.length;
+}
+
 function buildRopPage() {
     const slug = 'rings-of-power-map';
     const title = 'Rings of Power Map: Every Location on the Middle-earth Map';
     const description = 'An unofficial Rings of Power map of Middle-earth: every location in seasons 1–3, where each lies, and how the Second Age differs from Lord of the Rings.';
     const placeBySlug = Object.fromEntries(PLACES.map(pl => [pl.slug, pl]));
     const thumbOf = s => `/assets/thumbs/${placeBySlug[s].events[0].id}.jpg`;
-    const flyOf = s => mapUrl(placeBySlug[s].events[0]);
 
-    const row = ([s, label, line]) => {
+    const row = n => ([s, label, line]) => {
         const href = `/places/${s}/`;
         return `                <li class="place-row">
                     <a class="place-thumb" href="${href}" tabindex="-1" aria-hidden="true"><img src="${thumbOf(s)}" width="144" height="81" loading="lazy" alt=""></a>
@@ -902,16 +972,16 @@ function buildRopPage() {
                         <p class="place-snippet">${esc(line)}</p>
                     </div>
                     <div class="place-meta">
-                        <span class="place-date"><a href="${esc(flyOf(s))}">show on the map</a></span>
+                        <span class="place-date"><a href="/?layer=rop&amp;season=${n}&amp;place=${s}">show on the map</a></span>
                     </div>
                 </li>`;
     };
 
     const seasons = ROP_SEASONS.map(season => `        <section id="season-${season.n}">
         <h2><span class="num">${season.places.length} places</span>Season ${season.n} locations</h2>
-        <p><em>Aired ${esc(season.aired)}.</em> ${esc(season.intro)}</p>
+        <p><em>Aired ${esc(season.aired)}.</em> ${esc(season.intro)} <a href="/?layer=rop&amp;season=${season.n}">See season ${season.n} on the interactive map</a>.</p>
         <ul class="place-list">
-${season.places.map(row).join('\n')}
+${season.places.map(row(season.n)).join('\n')}
         </ul>
         </section>`).join('\n\n');
 
@@ -930,7 +1000,7 @@ ${AGE_COMPARE.map(([name, sa, ta, s]) => `                    <tr><th>${s ? `<a 
 
     const body = `        <figure>
             <a href="/assets/rings-of-power-map.jpg"><img src="/assets/rings-of-power-map.jpg" width="1600" height="914" alt="Map of Middle-earth marking the locations of The Rings of Power: Lindon, Númenor, Eregion, Khazad-dûm, Rivendell, Gundabad, the Greenwood, Rhûn, Barad-dûr, Mount Doom, the Southlands, Pelargir, Umbar and Forodwaith"></a>
-            <figcaption>The locations of <em>The Rings of Power</em> on the parchment map of Middle-earth. The hollow marker is the Southlands, a region the show invented. <a href="/">Open the interactive map</a> to pan, zoom or switch to the satellite view.</figcaption>
+            <figcaption>The locations of <em>The Rings of Power</em> on the parchment map of Middle-earth. The hollow marker is the Southlands, a region the show invented. <a href="/?layer=rop">Open the Rings of Power view of the interactive map</a> to filter by season, zoom in, or switch to the satellite view.</figcaption>
         </figure>
 
         <p><em>The Rings of Power</em> is set in the Second Age of Middle-earth, thousands of years before <em>The Hobbit</em> and <em>The Lord of the Rings</em>. The land is almost the same shape: Beleriand had already sunk at the end of the First Age, so the coast is the one on every Lord of the Rings map. What is different is who lives on it. Númenor still stands in the western sea, the Elves of Eregion are forging rings beside the Dwarves of Khazad-dûm, and Gondor, Rohan and the Shire do not exist yet.</p>
@@ -1056,7 +1126,7 @@ function buildPlacePages() {
         ).join('\n\n');
 
         const ropBlock = rop ? `        <h2>Rings of Power locations on the map</h2>
-        <p>Where the places in Amazon’s <em>The Rings of Power</em> lie, with the seasons each appears in. See them all together, season by season, on the <a href="/rings-of-power-map">Rings of Power map</a>. This is an unofficial fan resource; each page sets the show beside what Tolkien wrote.</p>
+        <p>Where the places in Amazon’s <em>The Rings of Power</em> lie, with the seasons each appears in. See them all together, season by season, on the <a href="/rings-of-power-map">Rings of Power map</a>, or <a href="/?layer=rop&amp;place=${place.slug}">open this place in the map’s Rings of Power view</a>. This is an unofficial fan resource; each page sets the show beside what Tolkien wrote.</p>
         <ul>
 ${ROP_PLACES.filter(r => r !== rop).map(r => `            <li><a href="/places/${r.slug}/">${esc(r.label)}</a> &mdash; ${seasonLabel(r.seasons)}</li>`).join('\n')}
         </ul>` : '';
@@ -1195,6 +1265,7 @@ fs.writeFileSync('.crops.json', JSON.stringify({
 const places = buildPlaces();
 const books = buildBookPages();
 const ropPage = buildRopPage();
+const ropCount = buildRopData();
 /* Only indexable pages go in the sitemap — listing a noindex URL asks Google
    to index something the page itself refuses. */
 const urlCount = buildSitemap([
@@ -1207,6 +1278,7 @@ console.log(`places/index    ${places.count} places`);
 console.log(`locations.json   ${(fs.statSync('locations.json').size / 1024).toFixed(0)} KB`);
 books.forEach(b => console.log(`${(b.slug + '.html').padEnd(17)}${b.count} places`));
 console.log(`${ropPage.slug}.html  ${ropPage.count} places`);
+console.log(`rop-data.js      ${ropCount} map markers`);
 console.log(`sitemap.xml      ${urlCount} URLs`);
 if (leaves.noindexed.length) {
     console.log('\nnoindex — expand the description past ' + INDEX_FLOOR + ' characters to promote:');

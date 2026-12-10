@@ -340,6 +340,67 @@
         .popup-more a { color: #c9a435; text-decoration: none; }
         .popup-more a:hover { color: #e8d9b0; text-decoration: underline; }
 
+        /* Rings of Power view (?layer=rop) */
+        .rop-marker {
+            width: 18px; height: 18px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #f3dc8e, #b8902f);
+            border: 4px solid var(--rop-color);
+            box-shadow: 0 0 0 2px rgba(26, 20, 12, 0.85), 0 2px 8px rgba(0, 0, 0, 0.6);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .rop-marker:hover { transform: scale(1.25); }
+        .rop-marker.show-only {
+            background: rgba(26, 20, 12, 0.35);
+            border: 3px dashed #e8d9b0;
+        }
+        .leaflet-tooltip.rop-label {
+            background: rgba(26, 20, 12, 0.82);
+            border: 1px solid #6b5b45;
+            border-radius: 4px;
+            color: #e8d9b0;
+            font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+            font-size: 12px;
+            padding: 1px 6px;
+            box-shadow: none;
+        }
+        .leaflet-tooltip.rop-label::before { display: none; }
+        .rop-popup .rop-meta { font-size: 11px; margin-bottom: 8px; font-style: italic; }
+        .rop-popup .rop-h {
+            font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase;
+            color: #a89070; margin: 8px 0 3px;
+        }
+        .rop-popup .rop-line { font-size: 13px; line-height: 1.5; color: #c8b898; margin-bottom: 4px; }
+        .rop-popup .rop-line b { color: #e8d9b0; font-weight: normal; }
+        .rop-popup .rop-invented {
+            display: inline-block; font-size: 10px; letter-spacing: 0.8px; text-transform: uppercase;
+            border: 1px dashed #e8d9b0; border-radius: 3px; padding: 1px 5px; color: #e8d9b0; margin-bottom: 6px;
+        }
+        .rop-panel .rop-controls { display: none; margin: 4px 0 6px; }
+        .rop-panel.on .rop-controls { display: block; }
+        .rop-seasons { display: flex; gap: 4px; margin: 6px 0 8px; }
+        .rop-chip {
+            flex: 1;
+            background: rgba(26, 20, 12, 0.6);
+            border: 1px solid #6b5b45;
+            border-radius: 4px;
+            color: #c8b898;
+            font-family: inherit; font-size: 12px;
+            padding: 4px 0;
+            cursor: pointer;
+        }
+        .rop-chip:hover { border-color: #a89070; color: #e8d9b0; }
+        .rop-chip.active { border-color: #c9a435; background: rgba(201, 164, 53, 0.15); color: #e8d9b0; }
+        .rop-key { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #c8b898; padding: 2px 0; }
+        .rop-key i {
+            width: 10px; height: 10px; border-radius: 50%; flex: none;
+            background: #d4b05a; border: 3px solid var(--rop-color);
+        }
+        .rop-key i.hollow { background: transparent; border: 2px dashed #e8d9b0; }
+        .rop-page-link { display: block; font-size: 12px; margin: 8px 0 2px; color: #c9a435; text-decoration: none; }
+        .rop-page-link:hover { color: #e8d9b0; text-decoration: underline; }
+
         /* Leaflet controls theming */
         .leaflet-control-zoom a {
             background: rgba(44, 36, 24, 0.95) !important;
@@ -661,6 +722,11 @@
             color: #e8d9b0;
         }
         /* Clear the wrapped copyright line on narrow screens */
+        .rop-btn-short { display: none; }
+        @media (max-width: 420px) {
+            .rop-btn-long { display: none; }
+            .rop-btn-short { display: inline; }
+        }
         @media (max-width: 600px) {
             #map-controls { bottom: 44px; gap: 6px; }
             .map-ctrl { font-size: 12px; padding: 8px 11px; }
@@ -834,6 +900,7 @@
     </div>
 
     <div id="map-controls">
+        <button id="rop-btn" class="map-ctrl" type="button" aria-pressed="false" title="Show the locations of The Rings of Power">&#x25ce;&#xfe0e; <span class="rop-btn-long">Rings of Power</span><span class="rop-btn-short">RoP</span></button>
         <button id="sat-btn" class="map-ctrl" type="button" aria-pressed="false"><span id="sat-btn-icon">&#x1f6f0;&#xfe0e;</span> <span id="sat-btn-label" data-i18n="controls.satellite">Satellite</span></button>
         <a id="story-btn" class="map-ctrl" href="timeline.html?play=1">&#x25b6;&#xfe0e; <span data-i18n="controls.playStory">Play the story</span></a>
     </div>
@@ -846,6 +913,7 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="data.js"></script>
     <script src="place-pages.js"></script>
+    <script src="rop-data.js"></script>
     <script>
         // Events, COLORS, CATEGORY_LABELS, CATEGORY_ICONS, FELLOWSHIP_PATH,
         // JOURNEYS, IMG_W, IMG_H loaded from data.js
@@ -1003,6 +1071,141 @@
 
         // ── Legend ───────────────────────────────────────
         const legendEl = document.getElementById('legend-content');
+
+        // ── Rings of Power view ────────────────────────
+        /* A separate layer of the show's locations, from rop-data.js (built
+           by build_pages.js from the same lists as /rings-of-power-map).
+           Turning it on hides the book markers, which sit on the same spots,
+           and remembers which were on so turning it off can restore them. */
+        const ropLayer = L.layerGroup();
+        const ropMarkers = {};
+        let ropOn = false;
+        let ropSeason = 0;                 // 0 = every season
+        let ropSavedCats = null;
+
+        const escHtml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const ropSeasonText = s => s.length === 1 ? `Season ${s[0]}`
+            : s.length === 2 ? `Seasons ${s[0]} and ${s[1]}` : `Seasons ${s[0]}\u2013${s[s.length - 1]}`;
+
+        function ropPopup(p) {
+            const group = ROP_DATA.groups[p.group];
+            const seasons = ropSeason ? [ropSeason] : p.seasons;
+            const lines = seasons.filter(n => p.show[n]).map(n =>
+                `<div class="rop-line"><b>Season ${n}.</b> ${escHtml(p.show[n])}</div>`).join('');
+            return `<div class="rop-popup" style="max-width: 270px;">
+                <div class="popup-title">${escHtml(p.label)}</div>
+                ${p.showOnly ? '<div class="rop-invented">Invented for the show</div>' : ''}
+                <div class="rop-meta" style="color: ${group.color};">${escHtml(group.label)} &middot; ${ropSeasonText(p.seasons)}</div>
+                <div class="rop-h">In The Rings of Power</div>
+                ${lines}
+                <div class="rop-h">In Tolkien</div>
+                <div class="popup-description">${escHtml(p.tolkien)}</div>
+                <div class="popup-more"><a href="${p.link}">${p.showOnly ? 'The Rings of Power map, season 1' : 'Read about this place'} &#8594;</a></div>
+            </div>`;
+        }
+
+        function renderRop() {
+            ropLayer.clearLayers();
+            Object.keys(ropMarkers).forEach(k => delete ropMarkers[k]);
+            ROP_DATA.places.forEach(p => {
+                if (ropSeason && !p.seasons.includes(ropSeason)) return;
+                const color = ROP_DATA.groups[p.group].color;
+                const icon = L.divIcon({
+                    className: '',
+                    html: `<div class="rop-marker${p.showOnly ? ' show-only' : ''}" style="--rop-color: ${color};"></div>`,
+                    iconSize: [26, 26],
+                    iconAnchor: [13, 13],
+                    popupAnchor: [0, -14]
+                });
+                const marker = L.marker(toLatLng(p.px, p.py), { icon })
+                    .bindPopup(ropPopup(p), { maxWidth: 300, autoPanPaddingTopLeft: L.point(10, 54) })
+                    .bindTooltip(escHtml(p.label), {
+                        permanent: true, className: 'rop-label',
+                        direction: p.side === 'left' ? 'left' : 'right',
+                        offset: [p.side === 'left' ? -12 : 12, 0]
+                    });
+                marker._ropData = p;
+                ropMarkers[p.id] = marker;
+                ropLayer.addLayer(marker);
+            });
+        }
+
+        function fitRop() {
+            const pts = ROP_DATA.places
+                .filter(p => !ropSeason || p.seasons.includes(ropSeason))
+                .map(p => toLatLng(p.px, p.py));
+            if (pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.1));
+        }
+
+        function setRopSeason(n, source) {
+            ropSeason = n;
+            ropPanel.querySelectorAll('.rop-chip').forEach(c =>
+                c.classList.toggle('active', Number(c.dataset.season) === n));
+            map.closePopup();
+            renderRop();
+            if (source) track('rop_season', { season: n ? String(n) : 'all' });
+        }
+
+        function setRop(on, source) {
+            if (on === ropOn) return;
+            ropOn = on;
+            ropPanel.classList.toggle('on', on);
+            ropSwitch.classList.toggle('active', on);
+            const btn = document.getElementById('rop-btn');
+            btn.classList.toggle('active', on);
+            btn.setAttribute('aria-pressed', String(on));
+            map.closePopup();
+            if (on) {
+                ropSavedCats = Object.keys(CATEGORY_LABELS).filter(cat => map.hasLayer(categoryLayers[cat]));
+                Object.keys(CATEGORY_LABELS).forEach(cat => setCategory(cat, false, null));
+                renderRop();
+                ropLayer.addTo(map);
+            } else {
+                map.removeLayer(ropLayer);
+                const restore = ropSavedCats && ropSavedCats.length ? ropSavedCats : Object.keys(CATEGORY_LABELS);
+                restore.forEach(cat => setCategory(cat, true, null));
+            }
+            if (source) track('rop_layer_toggle', { state: on ? 'on' : 'off', source });
+        }
+
+        map.on('popupopen', (e) => {
+            const p = e.popup._source && e.popup._source._ropData;
+            if (p) track('rop_marker_open', { me_event: p.label, season: ropSeason ? String(ropSeason) : 'all' });
+        });
+
+        const ropPanel = document.createElement('div');
+        ropPanel.className = 'rop-panel';
+        ropPanel.innerHTML = `
+            <div class="legend-section-header">
+                <div class="legend-journeys-title">The Rings of Power</div>
+            </div>
+            <div class="coord-toggle-row rop-switch">
+                <div class="coord-toggle-switch"></div>
+                <span class="coord-toggle-label">Show the series' locations</span>
+            </div>
+            <div class="rop-controls">
+                <div class="rop-seasons">
+                    <button class="rop-chip active" type="button" data-season="0">All</button>
+                    ${ROP_DATA.seasons.map(s => `<button class="rop-chip" type="button" data-season="${s.n}" title="Aired ${s.aired}">S${s.n}</button>`).join('')}
+                </div>
+                ${Object.values(ROP_DATA.groups).map(g => `<div class="rop-key"><i style="--rop-color: ${g.color};"></i>${escHtml(g.label)}</div>`).join('')}
+                <div class="rop-key"><i class="hollow"></i>Invented for the show</div>
+                <a class="rop-page-link" href="/rings-of-power-map">Every location, season by season &#8594;</a>
+            </div>`;
+        const ropSwitch = ropPanel.querySelector('.rop-switch');
+        ropSwitch.addEventListener('click', () => setRop(!ropOn, 'legend'));
+        ropPanel.querySelectorAll('.rop-chip').forEach(chip =>
+            chip.addEventListener('click', () => setRopSeason(Number(chip.dataset.season), 'legend')));
+        legendEl.appendChild(ropPanel);
+        const ropDivider = document.createElement('hr');
+        ropDivider.className = 'legend-divider';
+        legendEl.appendChild(ropDivider);
+
+        document.getElementById('rop-btn').addEventListener('click', () => {
+            const turningOn = !ropOn;
+            setRop(turningOn, 'button');
+            if (turningOn) fitRop();
+        });
 
         // ── Journey Toggles (top of legend) ───────────
         const journeyHeader = document.createElement('div');
@@ -1457,6 +1660,25 @@
                 track('journey_deep_link', { journey: journeyParam });
             }
 
+            // ?layer=rop opens the Rings of Power view; &season=N filters it and
+            // &place=<slug> opens one location. /rings-of-power-map and the
+            // show locations' place pages link here.
+            if (params.get('layer') === 'rop') {
+                setRop(true, null);
+                const season = Number(params.get('season'));
+                if (ROP_DATA.seasons.some(s => s.n === season)) setRopSeason(season, null);
+                const marker = ropMarkers[params.get('place')];
+                if (marker) {
+                    setTimeout(() => {
+                        map.flyTo(marker.getLatLng(), 0, { duration: 1.2 });
+                        setTimeout(() => marker.openPopup(), 1300);
+                    }, 500);
+                } else if (!params.get('fly')) {
+                    fitRop();
+                }
+                track('rop_deep_link', { season: season ? String(season) : 'all', place: params.get('place') || '' });
+            }
+
             // ?view=satellite activates satellite tiles on load
             if (params.get('view') === 'satellite') {
                 setSatellite(true, 'deep_link');
@@ -1485,7 +1707,10 @@
                 });
             }
 
-            if (!localStorage.getItem('me-map-welcomed')) {
+            // A visitor sent straight to the Rings of Power view came for it;
+            // the welcome card would only stand in the way.
+            const directRop = new URLSearchParams(window.location.search).get('layer') === 'rop';
+            if (!localStorage.getItem('me-map-welcomed') && !directRop) {
                 showSplash();
                 track('splash_shown');
             }
