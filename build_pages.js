@@ -506,6 +506,10 @@ const PLACE_EXTRAS = {
                     'In January 3019 the Fellowship passed through it from west to east, and Gandalf fell with the Balrog at the Bridge of Khazad-dûm. The <a href="/places/moria/">Moria page</a> follows that crossing.'
                 ]
             }
+        ],
+        rop: [
+            'Khazad-dûm is one of the few places in all three seasons. In season 1 Elrond comes to Prince Durin IV and Disa for help, and the Dwarves’ discovery of mithril sets the plot moving. In season 2 King Durin III is consumed by greed through his Dwarven ring, and digs until he wakes the Balrog. Season 3 turns on the rings themselves: Durin IV hides them, his kinsman Thrain challenges him, and the family is driven out.',
+            'Tolkien’s Khazad-dûm stays at the height of its power right through the Second Age. Durin III did hold one of the Seven, but the Balrog did not wake until Third Age 1980. The series moves that disaster thousands of years earlier.'
         ]
     },
     'eregion': {
@@ -532,9 +536,260 @@ const PLACE_EXTRAS = {
                     'Eregion never recovered. By the time of <em>The Lord of the Rings</em> it was empty country, with only the holly trees and broken stones to show the Elves had lived there. The Fellowship crossed it in January 3019; Legolas heard the stones lament the Elves who made them, and flocks of crebain spied on the company from above. After the snow drove them off Caradhras, they turned to the old West-gate that Eregion and Khazad-dûm had built together.'
                 ]
             }
+        ],
+        rop: [
+            'Eregion is the heart of the first two seasons. In season 1 Elrond brings Celebrimbor to build a great forge there, and the three Elven rings are made. In season 2 Sauron, as Annatar, works beside Celebrimbor on the Seven and the Nine, and the season ends with the siege of Eregion and Celebrimbor’s death. The realm does not appear in season 3.',
+            'The show reverses Tolkien’s order. In the books the Three were made last, by Celebrimbor alone, after Sauron had left Eregion. The series makes them first.'
+        ]
+    },
+    'mount-gundabad': {
+        title: 'Gundabad Map: Where Mount Gundabad Lies in Middle-earth',
+        description: 'Where Mount Gundabad stands at the north end of the Misty Mountains: where Durin woke, later an Orc stronghold, and a Rings of Power season 3 setting.',
+        h1: 'Mount Gundabad',
+        sections: [
+            {
+                h2: 'Where is Gundabad?',
+                paras: [
+                    'Mount Gundabad rises at the far northern end of the <a href="/places/misty-mountains/">Misty Mountains</a>, where the range meets the Grey Mountains. Everything else in the Misty Mountains lies south of it. <a href="/places/rivendell/">Rivendell</a> and <a href="/places/khazad-dum/">Khazad-dûm</a> are far down the western side, and <a href="/places/erebor/">Erebor</a> lies a long march to the south-east, which is why an army from Gundabad could reach the Lonely Mountain at all.',
+                    'On this map it sits at x&nbsp;3842, y&nbsp;447, close to the top edge of the parchment. <a href="{{map}}">Open it on the interactive map</a> to see how far north it is from everything else in the Misty Mountains.'
+                ]
+            },
+            {
+                h2: 'From Durin’s hall to an Orc-hold',
+                paras: [
+                    'In Tolkien’s later writings Gundabad is where Durin the Deathless, eldest of the Fathers of the Dwarves, first woke. That made it a sacred place to Durin’s Folk even after they made their great home at Khazad-dûm. The Orcs later took it, and the Dwarves never forgave them.',
+                    'By the Third Age it was the chief stronghold of the Orcs of the north. In Third Age 2941 Bolg led the goblin host out of Gundabad to Erebor, which turned the standoff at the Lonely Mountain into the Battle of Five Armies.'
+                ]
+            }
+        ],
+        rop: [
+            'Gundabad comes into the series in season 3. Its fourth episode is named after it. Galadriel and Arondir travel north to the Orc-hold and find Celeborn alive there as a captive. Sauron arrives soon after, Arondir is killed, and Galadriel and Celeborn escape on a Great Eagle.',
+            'The captivity is the show’s invention. Tolkien gives Celeborn no imprisonment in the Second Age; he lived beside Galadriel through those years, in Eregion and then in Lórien.'
+        ]
+    },
+    'dol-guldur': {
+        title: 'Dol Guldur Map: Sauron’s Fortress in Southern Mirkwood',
+        description: 'Where Dol Guldur stands on the map of Middle-earth: the Necromancer’s fortress on a hill in southern Mirkwood, across the Anduin from Lothlórien.',
+        sections: [
+            {
+                h2: 'Where is Dol Guldur?',
+                paras: [
+                    'Dol Guldur stands in the south-west of <a href="/places/mirkwood/">Mirkwood</a>, on a bare hill once called Amon Lanc. Across the Great River to the west lies <a href="/places/lothlorien/">Lothlórien</a>, close enough that the two realms watched each other for centuries. <a href="/places/thranduil-s-halls/">Thranduil’s halls</a> are far to the north, on the other side of the forest.',
+                    'On this map it sits at x&nbsp;4672, y&nbsp;1578. <a href="{{map}}">Open it on the interactive map</a> to see how near the Necromancer lived to Galadriel’s wood.'
+                ]
+            },
+            {
+                h2: 'A history of Dol Guldur',
+                paras: [
+                    'Amon Lanc was first a seat of the Silvan Elves under Oropher, Thranduil’s father, before they withdrew north into the forest. Around Third Age 1050 a shadow settled on the empty hill. The Wise called it the Necromancer and did not know at first that it was Sauron, returned in secret. From then on the Greenwood the Great darkened and became Mirkwood.',
+                    'Gandalf went into Dol Guldur in disguise in 2850 and found Thráin there, dying, and learned the Necromancer’s name. In 2941 the White Council drove Sauron out, while Bilbo and the Dwarves were still on the road to Erebor. Sauron had expected this; he returned to Mordor openly, and three of the Nazgûl reoccupied Dol Guldur in 2951. After the Ring was destroyed, Galadriel led the Elves of Lórien across the Anduin and threw down its walls.'
+                ]
+            },
+            {
+                h2: 'Is Dol Guldur in The Rings of Power?',
+                paras: [
+                    'No. <em>The Rings of Power</em> is set in the Second Age, and Dol Guldur was not built until more than a thousand years into the Third. The series’ third season does visit the Greenwood itself, before its darkening. <a href="/places/mount-gundabad/">Gundabad</a>, <a href="/places/barad-dur/">Barad-dûr</a> and <a href="/places/khazad-dum/">Khazad-dûm</a> are the show’s fortresses.'
+                ]
+            }
+        ]
+    },
+    'barad-dur': {
+        title: 'Barad-dûr Map: Where Sauron’s Dark Tower Stands in Mordor',
+        description: 'Where Barad-dûr stands in Mordor: Sauron’s Dark Tower on a spur of the Ash Mountains, built with the One Ring’s power, and his seat in Rings of Power.',
+        sections: [
+            {
+                h2: 'Where is Barad-dûr?',
+                paras: [
+                    'Barad-dûr stands in the north-west of Mordor, on a great spur thrust south from the Ered Lithui, the Ash Mountains, over the plain of Gorgoroth. <a href="/places/mount-doom/">Mount Doom</a> lies to its west across the plain, joined to it by Sauron’s road. The <a href="/places/the-black-gate/">Black Gate</a> is to the north-west.',
+                    'On this map it sits at x&nbsp;5613, y&nbsp;2466. <a href="{{map}}">Open it on the interactive map</a> to see the tower, the mountain and the gate together.'
+                ]
+            },
+            {
+                h2: 'The Dark Tower through the Ages',
+                paras: [
+                    'Sauron began the tower around Second Age 1000 and finished it with the power of the One Ring, which is why it could not be wholly destroyed while the Ring survived. The Last Alliance of Elves and Men besieged it for seven years, from 3434 to 3441, until Sauron came out and was overthrown on the slopes of Mount Doom. The tower was pulled down, but its foundations remained.',
+                    'Sauron rebuilt it after he returned to Mordor in Third Age 2951. When the Ring was destroyed on 25 March 3019, the Dark Tower fell.'
+                ]
+            }
+        ],
+        rop: [
+            'Barad-dûr is Sauron’s seat in season 3. It is where he gives rings to Men, where Celeborn is brought as a prisoner, and where, in the finale, he proclaims the One Ring.',
+            'The show makes this happen much faster than Tolkien. In the books the tower took six hundred years to build, and Sauron had it long before the war with the Elves.'
+        ]
+    },
+    'mount-doom': {
+        title: 'Mount Doom Map: Where Orodruin and the Crack of Doom Lie',
+        description: 'Where Mount Doom (Orodruin) stands in Mordor: where Sauron forged the One Ring and Frodo destroyed it, and how The Rings of Power reshapes its story.',
+        h1: 'Mount Doom (Orodruin)',
+        sections: [
+            {
+                h2: 'Where is Mount Doom?',
+                paras: [
+                    'Mount Doom, Orodruin in Sindarin, stands alone on the plateau of Gorgoroth in north-western Mordor. <a href="/places/barad-dur/">Barad-dûr</a> lies to its east, and the Sammath Naur, the Chambers of Fire, open in its side. The Crack of Doom is inside them.',
+                    'On this map it sits at x&nbsp;5440, y&nbsp;2510. <a href="{{map}}">Open it on the interactive map</a> and turn on the Fellowship journeys to follow Frodo and Sam across Mordor to it.'
+                ]
+            }
+        ],
+        rop: [
+            'Mount Doom appears in all three seasons. In season 1 an Orc plot floods a chamber beneath it, and the eruption turns the Southlands into Mordor. In season 2 the shock of it is felt in Khazad-dûm. In season 3 Sauron forges the One Ring in its fires.',
+            'Two of those are inventions. In Tolkien, Mordor did not come from an eruption: it was Sauron’s land from about Second Age 1000, and Orodruin was already there. The show also has the Balrog of Khazad-dûm teach Sauron the mountain’s power. That has no basis in the books, where the Balrog lay hidden until it woke in Third Age 1980.'
+        ]
+    },
+    'pelargir': {
+        title: 'Pelargir Map: Gondor’s Great Port on the Anduin',
+        description: 'Where Pelargir lies in Middle-earth: haven of the Faithful Númenóreans on the lower Anduin, later Gondor’s chief port and a Rings of Power setting.',
+        sections: [
+            {
+                h2: 'Where is Pelargir?',
+                paras: [
+                    'Pelargir stands on the west bank of the lower Anduin in Lebennin, just above the point where the river Sirith flows into it, and some way up the Great River from its mouths at the Bay of Belfalas. Ships could sail upriver from the sea to its quays. That is how Aragorn brought the captured Corsair fleet up the Anduin to the <a href="/places/pelennor-fields/">Pelennor</a>.',
+                    'On this map it sits at x&nbsp;4508, y&nbsp;3010. <a href="{{map}}">Open it on the interactive map</a> to see its place between <a href="/places/minas-tirith/">Minas Tirith</a> upriver and <a href="/places/umbar/">Umbar</a> far to the south.'
+                ]
+            },
+            {
+                h2: 'The haven of the Faithful',
+                paras: [
+                    'The Númenóreans built Pelargir in Second Age 2350, and it became the chief haven of the Faithful, the Númenóreans who stayed loyal to the Elves. That loyalty mattered when Númenor fell: the Faithful already had a home on these coasts when Elendil and his sons were washed up in Middle-earth, and Pelargir was part of the land that became Gondor. <a href="/places/umbar/">Umbar</a>, to the south, was the haven of the King’s Men who turned against the Elves, and the two ports stayed enemies long after.'
+                ]
+            }
+        ],
+        rop: [
+            'Pelargir appears in seasons 2 and 3 as a Númenórean colony on the coast of Middle-earth. In season 2 Isildur makes his way there, and by the finale Kemen claims it as a Númenórean outpost. In season 3 a band of men from Pelargir goes with Theo into Mordor.',
+            'The colony is close to Tolkien. Pelargir really was a Númenórean foundation of the Second Age, built by the Faithful.'
+        ]
+    },
+    'umbar': {
+        title: 'Umbar Map: Númenor’s Fortress and the Haven of the Corsairs',
+        description: 'Where Umbar lies on the map of Middle-earth: the great southern harbour where Ar-Pharazôn’s army landed to humble Sauron, later the haven of the Corsairs.',
+        sections: [
+            {
+                h2: 'Where is Umbar?',
+                paras: [
+                    'Umbar is a great natural harbour on the coast far south of Gondor, beyond Harondor and the mouths of the Anduin, on the edge of the lands of Harad. From there a fleet could strike north along the coast at Gondor, which is what the Corsairs did for most of the Third Age.',
+                    'On this map it sits at x&nbsp;4204, y&nbsp;3995, near the bottom of the parchment. <a href="{{map}}">Open it on the interactive map</a> to see how far its ships had to sail to reach <a href="/places/pelargir/">Pelargir</a>.'
+                ]
+            },
+            {
+                h2: 'Ar-Pharazôn lands at Umbar',
+                paras: [
+                    'Umbar’s great moment in the Second Age came in 3261. Ar-Pharazôn, the last king of Númenor, landed there with an army so vast that Sauron’s own forces deserted him. Sauron came down to Umbar and gave himself up. Pharazôn took him back to Númenor as a hostage, which is exactly what Sauron wanted: within fifty years he had corrupted the island and brought about its <a href="/places/meneltarma/">Downfall</a>.'
+                ]
+            }
+        ],
+        rop: [
+            'Umbar appears at the end of season 3. The Númenórean army lands there in the finale and marches inland to camp near Mordor, and Sauron surrenders to Pharazôn.',
+            'This is one of the places where the show follows Tolkien closely. The landing at Umbar and Sauron’s surrender to Ar-Pharazôn are straight from the Akallabêth.'
+        ]
+    },
+    'rivendell': {
+        title: 'Rivendell Map: Where Elrond’s Hidden Valley Lies',
+        description: 'Where Rivendell (Imladris) lies in Middle-earth: Elrond’s hidden valley west of the Misty Mountains, founded after Eregion fell in the Second Age.',
+        sections: [
+            {
+                h2: 'Where is Rivendell?',
+                paras: [
+                    'Rivendell, Imladris in Sindarin, is a deep valley at the western foot of the <a href="/places/misty-mountains/">Misty Mountains</a>, above the River Bruinen. The road east from the Shire crosses the <a href="/places/ford-of-bruinen/">Ford of Bruinen</a> just below it. <a href="/places/eregion/">Eregion</a> and <a href="/places/khazad-dum/">Khazad-dûm</a> are to the south.',
+                    'On this map it sits at x&nbsp;3922, y&nbsp;1096. <a href="{{map}}">Open it on the interactive map</a> to follow the road from <a href="/places/bag-end/">Bag End</a> to its door.'
+                ]
+            },
+            {
+                h2: 'Founded in the Second Age',
+                paras: [
+                    'Rivendell began as a refuge. When Sauron overran Eregion in Second Age 1697, Elrond gathered the survivors and led them north into this hidden valley. It held out through the rest of the war and became the Last Homely House, where Bilbo rested, where the Fellowship was formed, and where Elrond lived until he sailed from the <a href="/places/the-grey-havens/">Grey Havens</a>.'
+                ]
+            }
+        ],
+        rop: [
+            'Rivendell enters the series at the close of season 2, when the survivors of Eregion find a valley north of the ruined city. In season 3 it is an Elven refuge protected by the Rings of Power, and Galadriel is there at the season’s start.'
+        ]
+    },
+    'forlindon': {
+        title: 'Lindon Map: Gil-galad’s Elven Realm by the Blue Mountains',
+        description: 'Where Lindon lies in Middle-earth: Gil-galad’s Elven kingdom west of the Blue Mountains, split by the Gulf of Lune, and its role in The Rings of Power.',
+        h1: 'Lindon (Forlindon)',
+        sections: [
+            {
+                h2: 'Where is Lindon?',
+                paras: [
+                    'Lindon is the strip of land west of the <a href="/places/ered-luin/">Blue Mountains</a>, Ered Luin, on the far western edge of Middle-earth. The Gulf of Lune cuts it in two: Forlindon, northern Lindon, lies above the gulf and Harlindon below it. The <a href="/places/the-grey-havens/">Grey Havens</a>, Mithlond, stand at the head of the gulf where the River Lune runs into it.',
+                    'This marker sits in Forlindon at x&nbsp;1872, y&nbsp;1008. <a href="{{map}}">Open it on the interactive map</a> to see the gulf and the mountains, and how close <a href="/places/the-shire/">the Shire</a> lies to the east.'
+                ]
+            },
+            {
+                h2: 'Gil-galad’s kingdom',
+                paras: [
+                    'Lindon is almost all that is left of Beleriand, the land of <em>The Silmarillion</em>, which sank at the end of the First Age. The Elves who stayed in Middle-earth gathered there under Gil-galad, the last High King of the Noldor. For the whole Second Age it was the strongest Elven realm in Middle-earth. Gil-galad’s message brought the Númenóreans of Tar-Minastir’s day into the war against Sauron. It ended when he marched out with Elendil in the Last Alliance and died on the slopes of Mount Doom.'
+                ]
+            }
+        ],
+        rop: [
+            'Lindon is the first Elven realm the series shows. In season 1 it is Gil-galad’s capital, where Galadriel and Elrond return and where mithril is revealed as the Elves’ hope against their fading. Elrond comes back to warn Gil-galad in season 2. In season 3 Lindon is protected by the Elven rings, and Elrond persuades Gil-galad to seek Númenor’s help.'
+        ]
+    },
+    'meneltarma': {
+        title: 'Númenor Map: Where Númenor Lay West of Middle-earth',
+        description: 'Where Númenor lay in the western sea, shown on the map of Middle-earth: the island kingdom of Men, its holy mountain the Meneltarma, and its fall.',
+        h1: 'Númenor and the Meneltarma',
+        sections: [
+            {
+                h2: 'Where was Númenor?',
+                paras: [
+                    'Númenor was an island in the Great Sea, far west of Middle-earth and closer to Valinor than to any mortal land. It was shaped like a five-pointed star, and the Meneltarma, the Pillar of the Heavens, stood at its centre. Its kings sailed east to the coasts of Middle-earth from ports like Rómenna, founding havens such as <a href="/places/pelargir/">Pelargir</a> and <a href="/places/umbar/">Umbar</a>.',
+                    'This map is of the Third Age, when Númenor no longer existed, so the marker at x&nbsp;237, y&nbsp;3780 is placed out in the western sea where the island stood. <a href="{{map}}">Open it on the interactive map</a> to see how far its ships sailed to reach Middle-earth.'
+                ]
+            },
+            {
+                h2: 'The rise and fall of Númenor',
+                paras: [
+                    'The Valar raised Númenor from the sea in the Second Age as a gift to the Edain, the Men who had fought beside the Elves against Morgoth. Elros, Elrond’s brother, became its first king in Second Age 32. Over the next three thousand years it became the greatest realm of Men there has ever been. Its people also came to fear death and envy the Elves.',
+                    'In 3262 Ar-Pharazôn brought Sauron back as a prisoner. Within fifty years Sauron ruled the king, and he persuaded him to sail against Valinor itself. In 3319 the island was cast into the sea. Only the Faithful, led by Elendil and his sons Isildur and Anárion, escaped to Middle-earth.'
+                ]
+            }
+        ],
+        rop: [
+            'Númenor is a main setting in all three seasons. In season 1 Galadriel reaches it with Halbrand, and Queen Regent Míriel sends a force to Middle-earth. Season 2 follows its politics as Pharazôn takes the throne. In season 3 Pharazôn and Míriel marry, and the Númenórean armada sails for Middle-earth.',
+            'The broad outline is Tolkien’s, but the show compresses the timeline. In the books Galadriel never went to Númenor, and the forging of the rings and Pharazôn’s reign were more than fifteen hundred years apart. The series puts them in the same lifetime.'
+        ]
+    },
+    'sea-of-rhun': {
+        title: 'Rhûn Map: The Sea of Rhûn and the Lands of the East',
+        description: 'Where Rhûn lies in Middle-earth: the inland Sea of Rhûn and the Easterling lands beyond, where the Blue Wizards went and the Stranger goes in the show.',
+        h1: 'Rhûn and the Sea of Rhûn',
+        sections: [
+            {
+                h2: 'Where is Rhûn?',
+                paras: [
+                    'Rhûn simply means “the East”. It names the wide lands east of Mirkwood and Mordor, and the Sea of Rhûn is the great inland sea at their western edge. The River Running flows into it from <a href="/places/erebor/">Erebor</a> and the Long Lake, and wine-growing <a href="/places/dorwinion/">Dorwinion</a> lies on its north-western shore. Tolkien never mapped what lies beyond it.',
+                    'On this map the sea sits at x&nbsp;6164, y&nbsp;1684. <a href="{{map}}">Open it on the interactive map</a> to see how far east it lies from the rest of the story.'
+                ]
+            }
+        ],
+        rop: [
+            'Rhûn is the Stranger’s storyline. At the end of season 1 he resolves to go east. Season 2 follows him and Nori through its deserts and their confrontation with the Dark Wizard. Season 3 has Khamûl taking power there with a ring, Gandalf captured, and the Dark Wizard revealed as Pallando.',
+            'Tolkien sends the Blue Wizards, Alatar and Pallando, into the East but says almost nothing of their fate. Khamûl, the Easterling among the Nazgûl, is named in <em>Unfinished Tales</em>. Gandalf himself did not arrive in Middle-earth until about a thousand years into the Third Age.'
         ]
     }
 };
+
+/* The places The Rings of Power uses, with the seasons each appears in. Every
+   page here links to the rest, so a reader arriving from a search for one
+   show location can walk the others; the season list is what the series
+   shows, per its episode synopses, not what Tolkien wrote. */
+const ROP_PLACES = [
+    { slug: 'forlindon', label: 'Lindon', seasons: [1, 2, 3] },
+    { slug: 'meneltarma', label: 'Númenor', seasons: [1, 2, 3] },
+    { slug: 'khazad-dum', label: 'Khazad-dûm', seasons: [1, 2, 3] },
+    { slug: 'mount-doom', label: 'Mount Doom', seasons: [1, 2, 3] },
+    { slug: 'eregion', label: 'Eregion', seasons: [1, 2] },
+    { slug: 'sea-of-rhun', label: 'Rhûn', seasons: [2, 3] },
+    { slug: 'pelargir', label: 'Pelargir', seasons: [2, 3] },
+    { slug: 'rivendell', label: 'Rivendell', seasons: [2, 3] },
+    { slug: 'mount-gundabad', label: 'Gundabad', seasons: [3] },
+    { slug: 'barad-dur', label: 'Barad-dûr', seasons: [3] },
+    { slug: 'umbar', label: 'Umbar', seasons: [3] }
+];
+const seasonLabel = s => (s.length > 1 ? 'seasons ' : 'season ') +
+    (s.length > 2 ? `${s[0]}&ndash;${s[s.length - 1]}` : s.join(' and '));
 
 // ── A3: one page per place ───────────────────────────────────────────────
 function buildPlacePages() {
@@ -573,10 +828,21 @@ function buildPlacePages() {
             return heading + `        <p>${esc(evt.description)}</p>\n` + figures;
         }).join('\n');
 
-        const extraSections = (extra.sections || []).map(sec =>
+        const fillMap = par => par.replace(/\{\{map\}\}/g, esc(mapUrl(first)));
+        const rop = ROP_PLACES.find(r => r.slug === place.slug);
+        const ropShort = rop ? rop.label : place.name;
+        const allSections = [...(extra.sections || [])];
+        if (extra.rop) allSections.push({ h2: `${ropShort} in The Rings of Power`, paras: extra.rop });
+        const extraSections = allSections.map(sec =>
             `        <h2>${esc(sec.h2)}</h2>\n` +
-            sec.paras.map(par => `        <p>${par}</p>`).join('\n\n')
+            sec.paras.map(par => `        <p>${fillMap(par)}</p>`).join('\n\n')
         ).join('\n\n');
+
+        const ropBlock = rop ? `        <h2>Rings of Power locations on the map</h2>
+        <p>Where the places in Amazon’s <em>The Rings of Power</em> lie, with the seasons each appears in. This is an unofficial fan resource; each page sets the show beside what Tolkien wrote.</p>
+        <ul>
+${ROP_PLACES.filter(r => r !== rop).map(r => `            <li><a href="/places/${r.slug}/">${esc(r.label)}</a> &mdash; ${seasonLabel(r.seasons)}</li>`).join('\n')}
+        </ul>` : '';
 
         const facts = `        <div class="table-wrap">
             <table>
@@ -635,7 +901,7 @@ ${next ? `            <a href="${pagePathFor(next)}">${esc(next.name)}</a> &#859
         // escape each name, then join with the entity — escaping the joined
         // string would turn "&middot;" into "&amp;middot;"
         const eventNames = place.events.map(e => eventName(e)).filter(Boolean).map(esc);
-        const body = [cropImg, eventSections, extraSections, facts, relatedBlock, routesBlock, nearBlock, walk]
+        const body = [cropImg, eventSections, extraSections, ropBlock, facts, relatedBlock, routesBlock, nearBlock, walk]
             .filter(Boolean).join('\n\n');
 
         const dir = path.join('places', place.slug);
@@ -644,7 +910,7 @@ ${next ? `            <a href="${pagePathFor(next)}">${esc(next.name)}</a> &#859
             title: pageTitle,
             description: pageDesc,
             canonical: pagePathFor(place),
-            h1: esc(place.name),
+            h1: esc(extra.h1 || place.name),
             standfirst: eventNames.join(' &middot; '),
             byline: `${books.map(c => esc(CATEGORY_LABELS[c])).join(', ')} &middot; ${place.events.map(e => esc(dateLabel(e))).join(', ')} &middot; <a href="${esc(mapUrl(first))}">show on the map</a>`,
             body,
