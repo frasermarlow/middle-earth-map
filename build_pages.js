@@ -111,14 +111,6 @@ function relatedEvents(evt) {
     return out.map(r => ({ ...r, event: events.find(e => e.id === r.id) })).filter(r => r.event);
 }
 
-function nearestPlaces(evt, n = 4) {
-    return events
-        .filter(e => e.id !== evt.id)
-        .map(e => ({ event: e, d: Math.hypot(e.px - evt.px, e.py - evt.py) }))
-        .sort((a, b) => a.d - b.d)
-        .slice(0, n);
-}
-
 /* A place earns its own page when its description can carry one on its own.
    260 characters is roughly forty words — below that the page would be a
    stub dressed up with the same structured facts as every other stub, which
@@ -805,7 +797,6 @@ function buildPlacePages() {
         const next = PLACES[i + 1];
         const indexed = isIndexable(place);
         const routes = journeysNear(first);
-        const near = nearestPlaces(first).filter(n => PLACE_BY_EVENT.get(n.event.id) !== place).slice(0, 4);
         const related = place.events.flatMap(e => relatedEvents(e))
             .filter(r => PLACE_BY_EVENT.get(r.event.id) !== place);
         const books = [...new Set(place.events.map(e => e.category))];
@@ -866,11 +857,6 @@ ${related.map(r => `            <li><a href="${esc(placeUrl(r.event))}">${esc(pl
 ${routes.map(k => `            <li><a href="/?journey=${k}&amp;fly=${first.px},${first.py}">${esc(JOURNEYS[k].label)}</a></li>`).join('\n')}
         </ul>` : '';
 
-        const nearBlock = `        <h2>Nearest places on the map</h2>
-        <ul>
-${near.map(n => `            <li><a href="${esc(placeUrl(n.event))}">${esc(placeName(n.event))}</a> &mdash; ${Math.round(n.d)} map-pixels away, ${esc(dateLabel(n.event))}</li>`).join('\n')}
-        </ul>`;
-
         const walk = `        <p class="page-walk">
 ${prev ? `            &#8592; <a href="${pagePathFor(prev)}">${esc(prev.name)}</a><br>` : ''}
 ${next ? `            <a href="${pagePathFor(next)}">${esc(next.name)}</a> &#8594;<br>` : ''}
@@ -901,7 +887,7 @@ ${next ? `            <a href="${pagePathFor(next)}">${esc(next.name)}</a> &#859
         // escape each name, then join with the entity — escaping the joined
         // string would turn "&middot;" into "&amp;middot;"
         const eventNames = place.events.map(e => eventName(e)).filter(Boolean).map(esc);
-        const body = [cropImg, eventSections, extraSections, ropBlock, facts, relatedBlock, routesBlock, nearBlock, walk]
+        const body = [cropImg, eventSections, extraSections, ropBlock, facts, relatedBlock, routesBlock, walk]
             .filter(Boolean).join('\n\n');
 
         const dir = path.join('places', place.slug);
