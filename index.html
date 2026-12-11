@@ -900,7 +900,7 @@
     </div>
 
     <div id="map-controls">
-        <button id="rop-btn" class="map-ctrl" type="button" aria-pressed="false" title="Show the locations of The Rings of Power">&#x25ce;&#xfe0e; <span class="rop-btn-long">Rings of Power</span><span class="rop-btn-short">RoP</span></button>
+        <button id="rop-btn" class="map-ctrl" type="button" aria-pressed="false" title="Show the locations of The Rings of Power"><span id="rop-btn-icon">&#x25ce;&#xfe0e;</span> <span id="rop-btn-long" class="rop-btn-long">Rings of Power</span><span id="rop-btn-short" class="rop-btn-short">RoP</span></button>
         <button id="sat-btn" class="map-ctrl" type="button" aria-pressed="false"><span id="sat-btn-icon">&#x1f6f0;&#xfe0e;</span> <span id="sat-btn-label" data-i18n="controls.satellite">Satellite</span></button>
         <a id="story-btn" class="map-ctrl" href="timeline.html?play=1">&#x25b6;&#xfe0e; <span data-i18n="controls.playStory">Play the story</span></a>
     </div>
@@ -1154,6 +1154,12 @@
             const btn = document.getElementById('rop-btn');
             btn.classList.toggle('active', on);
             btn.setAttribute('aria-pressed', String(on));
+            // Like the satellite button, label it with the view it switches
+            // to: in the Rings of Power view it offers the book events back.
+            document.getElementById('rop-btn-icon').innerHTML = on ? '&#x1f4d6;&#xfe0e;' : '&#x25ce;&#xfe0e;';
+            document.getElementById('rop-btn-long').textContent = on ? 'Book events' : 'Rings of Power';
+            document.getElementById('rop-btn-short').textContent = on ? 'Books' : 'RoP';
+            btn.title = on ? 'Hide The Rings of Power and show the book events' : 'Show the locations of The Rings of Power';
             map.closePopup();
             if (on) {
                 ropSavedCats = Object.keys(CATEGORY_LABELS).filter(cat => map.hasLayer(categoryLayers[cat]));
