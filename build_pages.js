@@ -502,7 +502,7 @@ const PLACE_EXTRAS = {
             }
         ],
         rop: [
-            'Khazad-dûm is one of the few places in all three seasons. In season 1 Elrond comes to Prince Durin IV and Disa for help, and the Dwarves’ discovery of mithril sets the plot moving. In season 2 King Durin III is consumed by greed through his Dwarven ring, and digs until he wakes the Balrog. Season 3 turns on the rings themselves: Durin IV hides them, his kinsman Thrain challenges him, and the family is driven out.',
+            'Khazad-dûm is one of the few places in all three seasons. In season 1 Elrond comes to Prince Durin IV and Disa for help, and the Dwarves’ discovery of mithril sets the plot moving. In season 2 King Durin III is consumed by greed through his Dwarven ring, and digs until he wakes the Balrog. Season 3 turns on the rings themselves: Durin IV locks them away, and his elder brother Thráin, secretly working with Sauron, takes the throne from him by trial by combat.',
             'Tolkien’s Khazad-dûm stays at the height of its power right through the Second Age. Durin III did hold one of the Seven, but the Balrog did not wake until Third Age 1980. The series moves that disaster thousands of years earlier.'
         ]
     },
@@ -663,7 +663,7 @@ const PLACE_EXTRAS = {
             }
         ],
         rop: [
-            'Pelargir appears in seasons 2 and 3 as a Númenórean colony on the coast of Middle-earth. In season 2 Isildur makes his way there, and by the finale Kemen claims it as a Númenórean outpost. In season 3 a band of men from Pelargir goes with Theo into Mordor.',
+            'Pelargir appears in seasons 2 and 3 as a Númenórean colony on the coast of Middle-earth. In season 2 Isildur makes his way there, and by the finale Kemen claims it as a Númenórean outpost. In season 3 Kemen turns it into a fortress and works the Southlanders as forced labour, cutting timber for Númenor’s armada. Theo leads a band of them to Mordor, where he takes one of the Nine Rings.',
             'The colony is close to Tolkien. Pelargir really was a Númenórean foundation of the Second Age, built by the Faithful.'
         ]
     },
@@ -871,16 +871,16 @@ const ROP_SEASONS = [
         n: 3, aired: '11 to 24 November 2026',
         intro: 'The third season is the forging of the One Ring. It moves the story north to Gundabad, east to Barad-dûr, and ends with Númenor’s army landing at Umbar.',
         places: [
-            ['khazad-dum', 'Khazad-dûm', 'Durin IV hides the Dwarven rings, his kinsman Thrain challenges him, and the family is driven out.'],
-            ['mount-gundabad', 'Gundabad', 'Galadriel and Arondir find Celeborn alive as a captive. Arondir is killed, and Galadriel and Celeborn escape on a Great Eagle.'],
+            ['khazad-dum', 'Khazad-dûm', 'Durin IV locks the Dwarven rings away. His elder brother Thráin, secretly in league with Sauron, wins the throne by trial by combat, and Durin is imprisoned, then banished.'],
+            ['mount-gundabad', 'Gundabad', 'Galadriel and Arondir go north to rescue Maitalle, the last Elven-smith, and find instead that she is dead and Celeborn is alive. Arondir is killed by Theo, now a Ringwraith, and Galadriel and Celeborn escape on a Great Eagle.'],
             ['mirkwood', 'The Greenwood', 'The Eagle carries Galadriel and Celeborn to the Greenwood, long before it darkened into Mirkwood.'],
-            ['barad-dur', 'Barad-dûr', 'Sauron’s seat. He gives rings to Men here and, in the finale, proclaims the One Ring.'],
+            ['barad-dur', 'Barad-dûr', 'Sauron’s seat. He gives rings to Khamûl and Theo here, holds Celeborn prisoner, and in the finale proclaims the One Ring.'],
             ['mount-doom', 'Mount Doom', 'Sauron forges the One Ring in its fires.'],
             ['sea-of-rhun', 'Rhûn', 'Khamûl takes power with a ring, Gandalf is captured, and the Dark Wizard is revealed as Pallando.'],
             ['meneltarma', 'Númenor', 'Pharazôn and Míriel marry, and the Númenórean armada sails for Middle-earth.'],
             ['forlindon', 'Lindon', 'Protected by the Elven rings. Elrond persuades Gil-galad to seek Númenor’s help.'],
-            ['rivendell', 'Rivendell', 'An Elven refuge protected by the Rings of Power. Galadriel is there as the season opens.'],
-            ['pelargir', 'Pelargir', 'Men from Pelargir go with Theo into Mordor.'],
+            ['rivendell', 'Rivendell', 'Elrond’s new refuge, protected by the rings. Galadriel and Arondir defend it as the season opens.'],
+            ['pelargir', 'Pelargir', 'Kemen works the Southlanders as forced labour for the armada. Theo leads some of them to Mordor and takes one of the Nine Rings.'],
             ['umbar', 'Umbar', 'The Númenórean army lands here in the finale, and Sauron surrenders to Pharazôn.']
         ]
     }
